@@ -34,7 +34,7 @@ dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;b
 <button id="shuffle">Перемешать</button><button id="fav">♡ Избранное</button>
 <div class="setting"><label><input id="gif" type="checkbox" checked aria-describedby="gifHelp"> GIF</label><small id="gifHelp">Добавляет анимированные изображения, если найдены подходящие.</small></div>
 <div class="setting"><label><input id="safe" type="checkbox" checked aria-describedby="safeHelp"> Бережный режим</label><small id="safeHelp">Скрывает кадры с тревожными словами в подписях. Проверка изображений ограничена.</small></div>
-<div class="setting"><label><input id="auto" type="checkbox" aria-describedby="autoHelp"> Автоподгрузка</label><small id="autoHelp">Загружает новую партию при прокрутке вниз.</small></div>
+<div class="setting"><label><input id="auto" type="checkbox" checked aria-describedby="autoHelp"> Автоподгрузка</label><small id="autoHelp">Загружает новую партию при прокрутке вниз. Можно выключить.</small></div>
 </div></details></div>
 <dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
 <script>
@@ -55,6 +55,8 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+try{$('auto').checked=localStorage.getItem('animal-gallery-auto:'+location.pathname)!=='false'}catch{}
+$('auto').onchange=()=>write('animal-gallery-auto:'+location.pathname,$('auto').checked);
 // Browser storage is local to each visitor. Scope it to this published site.
 const sitePath=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
 const favoritesKey=location.protocol==='file:'?'animal-gallery-saved':'animal-gallery-saved-v3:'+sitePath;
