@@ -1,0 +1,15 @@
+TensorFlow.js and COCO-SSD
+Copyright Google LLC and contributors.
+Licensed under the Apache License, Version 2.0. See LICENSE.txt.
+
+TensorFlow.js 4.22.0
+https://github.com/tensorflow/tfjs
+
+COCO-SSD 2.2.3
+https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd
+
+The SSD Lite MobileNet V2 graph is from:
+https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json
+
+This distribution converts float32 weights to per-tensor uint16 quantization.
+The graph and integer weights are otherwise unchanged.

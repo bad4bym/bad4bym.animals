@@ -39,6 +39,7 @@ const catalog={
  Aves:'Shoebill|King penguin|European robin|Atlantic puffin|Secretarybird|Rainbow lorikeet|Barn owl|Greater flamingo|Common kingfisher|Blue jay|Golden pheasant|Keel-billed toucan|Bald eagle|Mandarin duck|Kakapo|Hoatzin|Kookaburra|Ostrich|Emu|Sandhill crane|Roseate spoonbill|California condor|Lilac-breasted roller|Superb lyrebird|Great hornbill|Snowy owl|Grey crowned crane|Green woodpecker|European bee-eater|African grey parrot|Wandering albatross|Kiwi (bird)|Magnificent frigatebird|Common loon|Victoria crowned pigeon|Peregrine falcon|Mute swan|Resplendent quetzal|Ruby-throated hummingbird|Hoopoe|Great blue heron',
 };
 const groups=['Mammalia','Aves'];
+
 const featuredMammals=[41955,41659,41653,522193,524409,42042,46179,41461,42909,43350,41860,43330,42157,43580,74442,121026,43617,41777,43694,46082,41566,42223,41521,43236,42029,43577,41964,41970,41963,41967,74831,1472419,42983,43582,41663,42199,42955,41482,41641,43615,43009,42069,42058];
 const featuredBirds=[2599,3820,5074,19018,19022,4338,144594,116834,8010,882,39,5305,1584281,2548,8178,1204,73222,19269,18796,3812,5479,20445];
 const blocked=/\b(dead|death|died|carcass\w*|corpse\w*|roadkill|killed|decompos\w*|skulls?|skeleton\w*|dried|blood\w*|injur\w*|dissect\w*|necrops\w*|autopsy|anatomy|anatomical|mutilat\w*|wound\w*|bleed\w*|gore|gruesome|surg\w*|amputat\w*|predation|feeding|hunt\w*|prey|eviscerat\w*|entrails|viscera|taxiderm\w*|specimen\w*|preserved|formalin|stomach contents|parasite\w*|infest\w*|nude|sexual\w*|porn\w*)\b|мертв|мёртв|труп|кров|скелет|разлож|вскрыт|расчлен|ранен|падал|препарат|паразит|порн/i;
@@ -80,6 +81,10 @@ async function json(url){
 function allowed(x){return acceptable(x)&&!spectral.test([x.name,x.description,x.credit,x.filename].join(' '))&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
 const trailCamera=/camera[ -]?trap|trail[ -]?cam|game[ -]?cam|infrared camera|фотоловуш/i;
 let detectorPromise=null, inferenceQueue=Promise.resolve(), detectorBroken=false;
+function assetUrl(name){
+ let base=location.protocol==='file:'?'https://bad4bym.github.io/bad4bym.animals/':location.href;
+ return new URL('animal-assets/'+name,base).href
+}
 function loadScript(url){
  return new Promise((resolve,reject)=>{
   let script=document.createElement('script'), timer=setTimeout(()=>reject(Error('timeout')),25000);
@@ -91,11 +96,13 @@ function visualDetector(){
  if(!detectorPromise)detectorPromise=(async()=>{
   $('qualityStatus').textContent='Загрузка фильтра качества…';
   try{
-   await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
-   await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+   fetch(assetUrl('model.json'),{cache:'force-cache'}).then(r=>r.arrayBuffer()).catch(()=>{});
+   fetch(assetUrl('weights.bin'),{cache:'force-cache'}).then(r=>r.arrayBuffer()).catch(()=>{});
+   await loadScript(assetUrl('tf.min.js'));
+   await loadScript(assetUrl('coco-ssd.min.js'));
    let model=await Promise.race([
-    cocoSsd.load({base:'lite_mobilenet_v2'}),
-    new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),45000))
+    cocoSsd.load({modelUrl:assetUrl('model.json')}),
+    new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),30000))
    ]);
    $('qualityStatus').textContent='';return model
   }catch{
@@ -149,71 +156,90 @@ async function visualAccept(x){
   return await result
  }catch{return false}
 }
-async function featuredPhoto(group,speciesId){
+async function featuredGroup(group,ids){
  let q=new URLSearchParams({
-  taxon_id:String(speciesId),order_by:'observed_on',order:Math.random()<.5?'asc':'desc',per_page:'24',page:String(1+Math.floor(Math.random()*3)),
-  quality_grade:'research',photos:'true',photo_license:'cc0,cc-by,cc-by-sa',term_id:'22',term_value_id:'24',locale:'en'
+  taxon_id:ids.join(','),order_by:'observed_on',order:Math.random()<.5?'asc':'desc',
+  per_page:'48',page:String(1+Math.floor(Math.random()*3)),
+  quality_grade:'research',photos:'true',photo_license:'cc0,cc-by,cc-by-sa',
+  term_id:'22',term_value_id:'24',locale:'en'
  });
  let d=await json('https://api.inaturalist.org/v1/observations?'+q);
  if(!d.results?.length&&q.get('page')!=='1'){
   q.set('page','1');d=await json('https://api.inaturalist.org/v1/observations?'+q)
  }
- let out=[];
+ let byTaxon=new Map(ids.map(id=>[id,[]]));
  for(let o of d.results||[]){
-  let t=o.taxon;
-  if(!t||t.iconic_taxon_name!==group||t.rank_level>10)continue;
-  if(excludedTaxa.has(t.id)||(t.ancestor_ids||[]).some(id=>excludedTaxa.has(id)))continue;
-  if((group==='Reptilia'||group==='Mollusca')&&!Array.isArray(t.ancestor_ids))continue;
-  let annotations=o.annotations||[];
-  if((o.sounds||[]).length||spectral.test([o.description,...(o.tags||[])].join(' '))||trailCamera.test([o.description,...(o.tags||[])].join(' ')))continue;
+  let t=o.taxon,p=o.photos?.[0],annotations=o.annotations||[];
+  if(!t||t.iconic_taxon_name!==group||t.rank_level>10||!p?.id||!p.url)continue;
+  let species=ids.find(id=>id===t.id||(t.ancestor_ids||[]).includes(id));
+  if(!species||!['cc0','cc-by','cc-by-sa'].includes(p.license_code))continue;
+  if((o.sounds||[]).length||annotations.some(a=>a.controlled_attribute_id===17&&a.controlled_value_id===19))continue;
   if(!annotations.some(a=>a.controlled_attribute_id===22&&a.controlled_value_id===24))continue;
-  if(traces.test([o.description,...(o.tags||[])].join(' ')))continue;
-  if(annotations.some(a=>a.controlled_attribute_id===17&&a.controlled_value_id===19))continue;
-  let photos=(o.photos||[]).slice(0,1);
-  for(let p of photos){
-   if(!p.id||!p.url||!['cc0','cc-by','cc-by-sa'].includes(p.license_code))continue;
-   if(spectral.test([p.original_filename,p.file_name,p.filename,p.attribution].join(' '))||trailCamera.test([p.original_filename,p.file_name,p.filename].join(' ')))continue;
-   let url=originalUrl(p.url), x={
-    id:'photo'+p.id,observationId:o.id,group,taxonId:t.id,ancestorIds:t.ancestor_ids||[],name:t.preferred_common_name||t.name,description:t.name,
-    img:url,thumb:originalUrl(p.url).replace('/original.','/medium.'),width:p.original_dimensions?.width,height:p.original_dimensions?.height,full:true,link:'https://www.inaturalist.org/observations/'+o.id,
-    credit:p.attribution||'iNaturalist',license:p.license_code
-   };
-   if(allowed(x)&&!seenPhotos.includes(x.id)&&!seenObservations.includes(o.id)){
-    out.push({x,score:Math.log1p(o.faves_count||0)*2+Math.random()*1.5});break
-   }
-  }
+  let notes=[o.description,...(o.tags||[]),p.original_filename,p.file_name,p.filename].join(' ');
+  if(spectral.test(notes)||traces.test(notes)||trailCamera.test(notes))continue;
+  let url=originalUrl(p.url), x={
+   id:'photo'+p.id,observationId:o.id,group,taxonId:species,ancestorIds:t.ancestor_ids||[],
+   name:t.preferred_common_name||t.name,description:t.name,img:url,
+   thumb:url.replace('/original.','/medium.'),width:p.original_dimensions?.width,height:p.original_dimensions?.height,
+   full:true,link:'https://www.inaturalist.org/observations/'+o.id,
+   credit:p.attribution||'iNaturalist',license:p.license_code
+  };
+  if(!allowed(x)||seenPhotos.includes(x.id)||seenObservations.includes(o.id))continue;
+  byTaxon.get(species).push({x,score:Math.log1p(o.faves_count||0)*2+Math.random()*1.5})
  }
- out.sort((a,b)=>b.score-a.score);
- for(let candidate of out.slice(0,3))if(await visualAccept(candidate.x))return candidate.x;
- return null
+ return [...byTaxon.values()].map(a=>a.sort((u,v)=>v.score-u.score).slice(0,2).map(v=>v.x)).filter(a=>a.length)
+}
+let photoPool=[], fillTask=null, photoWaiters=[], queuedPhotos=new Set();
+function wakePhotoWaiters(){for(let resolve of photoWaiters.splice(0))resolve()}
+function chooseSpecies(ids,n){
+ let shuffled=shuffle([...ids]), recentSet=new Set(recentTaxa.slice(0,24));
+ return [...shuffled.filter(id=>!recentSet.has(id)),...shuffled.filter(id=>recentSet.has(id))].slice(0,n)
+}
+async function fillLivePool(){
+ visualDetector();
+ let acceptedCount=0;
+ let mammals=chooseSpecies(featuredMammals,20),birds=chooseSpecies(featuredBirds,8);
+ async function round(m,b){
+  let jobs=[];
+  for(let i=0;i<m.length;i+=2)jobs.push(['Mammalia',m.slice(i,i+2)]);
+  for(let i=0;i<b.length;i+=2)jobs.push(['Aves',b.slice(i,i+2)]);
+  shuffle(jobs);
+  let next=0;
+  await Promise.all(Array.from({length:6},async()=>{
+   while(next<jobs.length){
+    let [group,ids]=jobs[next++], lists;
+    try{lists=await featuredGroup(group,ids)}catch{continue}
+    for(let candidates of lists){
+     for(let x of candidates){
+      if(queuedPhotos.has(x.id)||seenPhotos.includes(x.id)||seenObservations.includes(x.observationId))continue;
+      if(!await visualAccept(x))continue;
+      queuedPhotos.add(x.id);photoPool.push(x);acceptedCount++;wakePhotoWaiters();break
+     }
+    }
+   }
+  }))
+ }
+ await round(mammals,birds);
+ if(acceptedCount<16){
+  await round(chooseSpecies(featuredMammals.filter(id=>!mammals.includes(id)),8),
+   chooseSpecies(featuredBirds.filter(id=>!birds.includes(id)),4))
+ }
 }
 async function photoBatch(){
- visualDetector();
- function choose(ids,n){
-  let shuffled=shuffle([...ids]), recentSet=new Set(recentTaxa.slice(0,24));
-  return [...shuffled.filter(id=>!recentSet.has(id)),...shuffled.filter(id=>recentSet.has(id))].slice(0,n)
+ if(photoPool.length<8&&!fillTask){
+  fillTask=fillLivePool().catch(()=>[]).finally(()=>{fillTask=null;wakePhotoWaiters()})
  }
- async function fetchChoices(choices){
-  let result=new Array(choices.length), next=0;
-  await Promise.all(Array.from({length:4},async()=>{
-   while(next<choices.length){
-    let i=next++, [group,id]=choices[i];
-    try{result[i]=await featuredPhoto(group,id)}catch{result[i]=null}
-   }
-  }));
-  return result.filter(Boolean)
- }
- let mammals=choose(featuredMammals,16),birds=choose(featuredBirds,6);
- let results=await fetchChoices([...mammals.map(id=>['Mammalia',id]),...birds.map(id=>['Aves',id])]);
- if(results.filter(x=>x.group==='Mammalia').length<12||results.filter(x=>x.group==='Aves').length<4){
-  let moreM=choose(featuredMammals.filter(id=>!mammals.includes(id)),6);
-  let moreB=choose(featuredBirds.filter(id=>!birds.includes(id)),3);
-  results.push(...await fetchChoices([...moreM.map(id=>['Mammalia',id]),...moreB.map(id=>['Aves',id])]))
- }
- let m=results.filter(x=>x.group==='Mammalia').slice(0,12), b=results.filter(x=>x.group==='Aves').slice(0,4),out=[];
- for(let i=0;i<12;i++){if(m[i])out.push(m[i]);if(i%3===2&&b[Math.floor(i/3)])out.push(b[Math.floor(i/3)])}
- return out
+ while(photoPool.length<8&&fillTask)await new Promise(resolve=>photoWaiters.push(resolve));
+ let pool=shuffle(photoPool.filter(x=>!seenPhotos.includes(x.id)&&!seenObservations.includes(x.observationId)));
+ pool.sort((a,b)=>Number(recentTaxa.slice(0,24).includes(a.taxonId))-Number(recentTaxa.slice(0,24).includes(b.taxonId)));
+ let mammals=pool.filter(x=>x.group==='Mammalia').slice(0,12),birds=pool.filter(x=>x.group==='Aves').slice(0,4);
+ let selected=[];
+ for(let i=0;i<12;i++){if(mammals[i])selected.push(mammals[i]);if(i%3===2&&birds[Math.floor(i/3)])selected.push(birds[Math.floor(i/3)])}
+ let used=new Set(selected.map(x=>x.id));
+ photoPool=photoPool.filter(x=>!used.has(x.id)&&!seenPhotos.includes(x.id));
+ return selected
 }
+
 async function animation(){
  if(!$('gif').checked)return [];
  let terms=groups.flatMap(group=>catalog[group].split('|').filter(t=>!recent.includes(key(t))&&!excludedName.test(t)).map(title=>({title,group})));
@@ -304,10 +330,15 @@ function tile(x){
  let el=document.createElement('article');el.className='tile';el.tabIndex=0;el.setAttribute('aria-label',x.name);
  el._ratio=x.width>0&&x.height>0?x.width/x.height:4/3;
  el.style.setProperty('--ratio',String(el._ratio));
+ if(x.thumb&&x.thumb!==x.img){
+  el.style.backgroundImage='url('+JSON.stringify(x.thumb)+')';
+  el.style.backgroundSize='contain';el.style.backgroundRepeat='no-repeat';el.style.backgroundPosition='center'
+ }
  let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=cards.length<=2?'eager':'lazy';
  img.crossOrigin='anonymous';
  img.onload=()=>{
   if(isSpectrogram(img)){el.remove();cards=cards.filter(c=>c.id!==x.id);scheduleFill();return}
+  el.style.backgroundImage='none';
   el.classList.add('ready');
   if(img.naturalWidth&&img.naturalHeight){
    let ratio=img.naturalWidth/img.naturalHeight;
