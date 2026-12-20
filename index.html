@@ -22,7 +22,7 @@ dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;b
 </head>
 <body>
 <main id="gallery" aria-label="Фотографии животных"></main>
-<div class="foot"><button id="more">Ещё фото</button> <span id="status" role="status"></span></div>
+<div class="foot"><button id="more">Ещё фото</button> <span id="status" role="status"></span><div id="qualityStatus" role="status"></div></div>
 <div class="tools">
 <button id="new" title="Новая галерея" aria-label="Новая галерея">↻</button>
 <details id="settings"><summary title="Настройки" aria-label="Настройки">⋯</summary>
@@ -78,6 +78,77 @@ async function json(url){
  let r=await fetch(url,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()
 }
 function allowed(x){return acceptable(x)&&!spectral.test([x.name,x.description,x.credit,x.filename].join(' '))&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
+const trailCamera=/camera[ -]?trap|trail[ -]?cam|game[ -]?cam|infrared camera|фотоловуш/i;
+let detectorPromise=null, inferenceQueue=Promise.resolve(), detectorBroken=false;
+function loadScript(url){
+ return new Promise((resolve,reject)=>{
+  let script=document.createElement('script'), timer=setTimeout(()=>reject(Error('timeout')),25000);
+  script.src=url;script.onload=()=>{clearTimeout(timer);resolve()};
+  script.onerror=()=>{clearTimeout(timer);reject(Error('script'))};document.head.append(script)
+ })
+}
+function visualDetector(){
+ if(!detectorPromise)detectorPromise=(async()=>{
+  $('qualityStatus').textContent='Загрузка фильтра качества…';
+  try{
+   await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+   await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+   let model=await Promise.race([
+    cocoSsd.load({base:'lite_mobilenet_v2'}),
+    new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),45000))
+   ]);
+   $('qualityStatus').textContent='';return model
+  }catch{
+   $('qualityStatus').textContent='ИИ-фильтр недоступен. Работает проверка света и резкости.';return null
+  }
+ })();
+ return detectorPromise
+}
+function previewImage(url){
+ return new Promise((resolve,reject)=>{
+  let img=new Image(), timer=setTimeout(()=>{img.src='';reject(Error('timeout'))},10000);
+  img.crossOrigin='anonymous';
+  img.onload=()=>{clearTimeout(timer);resolve(img)};
+  img.onerror=()=>{clearTimeout(timer);reject(Error('image'))};img.src=url
+ })
+}
+function qualityCanvas(img){
+ let canvas=document.createElement('canvas'), scale=Math.min(1,320/Math.max(img.naturalWidth,img.naturalHeight));
+ canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ if(canvas.width<80||canvas.height<80)return null;
+ let ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ let {data}=ctx.getImageData(0,0,canvas.width,canvas.height), n=canvas.width*canvas.height;
+ let gray=new Float32Array(n),sum=0,square=0,color=0,lap=0,lapSq=0,count=0;
+ for(let i=0;i<n;i++){
+  let r=data[i*4],g=data[i*4+1],b=data[i*4+2],v=.2126*r+.7152*g+.0722*b;
+  gray[i]=v;sum+=v;square+=v*v;if(Math.max(r,g,b)-Math.min(r,g,b)>16)color++
+ }
+ for(let y=1;y<canvas.height-1;y++)for(let x=1;x<canvas.width-1;x++){
+  let i=y*canvas.width+x,v=4*gray[i]-gray[i-1]-gray[i+1]-gray[i-canvas.width]-gray[i+canvas.width];
+  lap+=v;lapSq+=v*v;count++
+ }
+ let mean=sum/n, contrast=Math.sqrt(Math.max(0,square/n-mean*mean)), sharp=lapSq/count-(lap/count)**2;
+ if(mean<48||mean>225||contrast<17||sharp<45||color/n<.08)return null;
+ return canvas
+}
+const animalLabels=new Set(['bird','cat','dog','horse','sheep','cow','elephant','bear','zebra','giraffe']);
+async function visualAccept(x){
+ try{
+  let img=await previewImage(x.thumb||x.img), canvas=qualityCanvas(img);
+  if(!canvas)return false;
+  let model=await visualDetector();
+  if(!model||detectorBroken)return true;
+  let check=()=>model.detect(canvas,12,.35).then(boxes=>boxes.some(p=>{
+   if(!animalLabels.has(p.class)||p.score<.35)return false;
+   let [,,w,h]=p.bbox;
+   return w*h/(canvas.width*canvas.height)>=.12&&w/canvas.width>=.18&&h/canvas.height>=.18
+  }));
+  let result=inferenceQueue.then(check).catch(()=>{
+   detectorBroken=true;$('qualityStatus').textContent='ИИ-фильтр недоступен. Работает проверка света и резкости.';return true
+  });inferenceQueue=result;
+  return await result
+ }catch{return false}
+}
 async function featuredPhoto(group,speciesId){
  let q=new URLSearchParams({
   taxon_id:String(speciesId),order_by:'observed_on',order:Math.random()<.5?'asc':'desc',per_page:'24',page:String(1+Math.floor(Math.random()*3)),
@@ -94,14 +165,14 @@ async function featuredPhoto(group,speciesId){
   if(excludedTaxa.has(t.id)||(t.ancestor_ids||[]).some(id=>excludedTaxa.has(id)))continue;
   if((group==='Reptilia'||group==='Mollusca')&&!Array.isArray(t.ancestor_ids))continue;
   let annotations=o.annotations||[];
-  if((o.sounds||[]).length||spectral.test([o.description,...(o.tags||[])].join(' ')))continue;
+  if((o.sounds||[]).length||spectral.test([o.description,...(o.tags||[])].join(' '))||trailCamera.test([o.description,...(o.tags||[])].join(' ')))continue;
   if(!annotations.some(a=>a.controlled_attribute_id===22&&a.controlled_value_id===24))continue;
   if(traces.test([o.description,...(o.tags||[])].join(' ')))continue;
   if(annotations.some(a=>a.controlled_attribute_id===17&&a.controlled_value_id===19))continue;
   let photos=(o.photos||[]).slice(0,1);
   for(let p of photos){
    if(!p.id||!p.url||!['cc0','cc-by','cc-by-sa'].includes(p.license_code))continue;
-   if(spectral.test([p.original_filename,p.file_name,p.filename,p.attribution].join(' ')))continue;
+   if(spectral.test([p.original_filename,p.file_name,p.filename,p.attribution].join(' '))||trailCamera.test([p.original_filename,p.file_name,p.filename].join(' ')))continue;
    let url=originalUrl(p.url), x={
     id:'photo'+p.id,observationId:o.id,group,taxonId:t.id,ancestorIds:t.ancestor_ids||[],name:t.preferred_common_name||t.name,description:t.name,
     img:url,thumb:originalUrl(p.url).replace('/original.','/medium.'),width:p.original_dimensions?.width,height:p.original_dimensions?.height,full:true,link:'https://www.inaturalist.org/observations/'+o.id,
@@ -113,9 +184,11 @@ async function featuredPhoto(group,speciesId){
   }
  }
  out.sort((a,b)=>b.score-a.score);
- return out[0]?.x||null
+ for(let candidate of out.slice(0,3))if(await visualAccept(candidate.x))return candidate.x;
+ return null
 }
 async function photoBatch(){
+ visualDetector();
  function choose(ids,n){
   let shuffled=shuffle([...ids]), recentSet=new Set(recentTaxa.slice(0,24));
   return [...shuffled.filter(id=>!recentSet.has(id)),...shuffled.filter(id=>recentSet.has(id))].slice(0,n)
@@ -132,6 +205,11 @@ async function photoBatch(){
  }
  let mammals=choose(featuredMammals,16),birds=choose(featuredBirds,6);
  let results=await fetchChoices([...mammals.map(id=>['Mammalia',id]),...birds.map(id=>['Aves',id])]);
+ if(results.filter(x=>x.group==='Mammalia').length<12||results.filter(x=>x.group==='Aves').length<4){
+  let moreM=choose(featuredMammals.filter(id=>!mammals.includes(id)),6);
+  let moreB=choose(featuredBirds.filter(id=>!birds.includes(id)),3);
+  results.push(...await fetchChoices([...moreM.map(id=>['Mammalia',id]),...moreB.map(id=>['Aves',id])]))
+ }
  let m=results.filter(x=>x.group==='Mammalia').slice(0,12), b=results.filter(x=>x.group==='Aves').slice(0,4),out=[];
  for(let i=0;i<12;i++){if(m[i])out.push(m[i]);if(i%3===2&&b[Math.floor(i/3)])out.push(b[Math.floor(i/3)])}
  return out
@@ -148,7 +226,8 @@ async function animation(){
   if(!i||i.mime!=='image/gif'||i.size>2000000||!key(title).includes(key(term)))continue;
   let metadata=JSON.stringify(i.extmetadata||{}).replace(/<[^>]*>/g,' ');
   if(excludedName.test(title+' '+metadata)||traces.test(title+' '+metadata)||arthropod.test(title+' '+metadata)||blocked.test((title+' '+metadata).replace(/[_-]+/g,' '))||/logo|seal of|flag|coat of arms|map|diagram|icon/i.test(title))continue;
-  return [{id:'gif'+p.pageid,group:x.group,name:title,description:x.title,img:i.url,thumb:i.url,full:true,link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title),credit:'Wikimedia Commons',gif:true}]
+  let gif={id:'gif'+p.pageid,group:x.group,name:title,description:x.title,img:i.url,thumb:i.url,full:true,link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title),credit:'Wikimedia Commons',gif:true};
+  if(await visualAccept(gif))return [gif]
  }
  return []
 }
@@ -157,7 +236,7 @@ function prepare(){
 }
 function scheduleWarm(){
  clearTimeout(warmTimer);
- if(document.hidden||showingFav)return;
+ if(document.hidden||showingFav||!scrollY||document.documentElement.scrollHeight-innerHeight-scrollY>1200)return;
  warmTimer=setTimeout(()=>{if(!document.hidden&&!prepared&&!running&&!showingFav)prepared=prepare()},3000)
 }
 function add(list,limit){
@@ -264,7 +343,7 @@ async function load(reset){
  let gifs=extra.filter(x=>x.gif), photos=extra.filter(x=>!x.gif);
  n+=add(gifs,Math.min(1,Math.max(0,16-n)));
  n+=add(photos,Math.max(0,16-n));
- $('status').textContent=n?'':'Не удалось загрузить фото. Попробуйте ещё раз.';
+ $('status').textContent=n?'':'Нет подходящих фото. Попробуйте ещё раз.';
  if(running){running=false;$('new').disabled=$('more').disabled=false;scheduleWarm();if(n)scheduleFill()}
 }
 $('new').onclick=()=>{fillAttempts=0;load(true)};$('more').onclick=()=>{fillAttempts=0;load(false)};
@@ -284,6 +363,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeo
 window.addEventListener('resize',scheduleFill);
 window.addEventListener('scroll',()=>{
  if(scrollY>0)fillAttempts=0;
+ if(!prepared&&!running&&!showingFav)scheduleWarm();
  if($('auto').checked&&!showingFav&&!running&&innerHeight+scrollY>document.documentElement.scrollHeight-500)load(false)
 },{passive:true});
 load(true);
