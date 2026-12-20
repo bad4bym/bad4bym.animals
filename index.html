@@ -231,6 +231,49 @@ async function featuredGroup(group,ids,revision){
  return [...byTaxon.values()].map(a=>a.sort((u,v)=>v.score-u.score).slice(0,2).map(v=>v.x)).filter(a=>a.length)
 }
 let photoPool=[], fillTask=null, photoWaiters=[], queuedPhotos=new Set();
+let hostedInit=null,hostedBag=[],hostedItems=[],hostedServed=new Set(),hostedBase=null;
+function initHosted(){
+ if(!hostedInit)hostedInit=(async()=>{
+  try{
+   let base=location.protocol==='file:'?'https://bad4bym.github.io/bad4bym.animals/':new URL('./',location.href).href;
+   hostedBase=base;
+   let r=await fetch(new URL('gallery/manifest.json',base),{cache:'no-cache',signal:AbortSignal.timeout(7000)});
+   if(!r.ok)return;
+   let manifest=await r.json();if(!Array.isArray(manifest.shards))return;
+   hostedBag=shuffle([...manifest.shards]);
+   let seenCount=seenPhotos.filter(id=>String(id).startsWith('commons')).length;
+   if(manifest.count>0&&seenCount>=manifest.count){
+    seenPhotos=seenPhotos.filter(id=>!String(id).startsWith('commons'));write('animal-gallery-photo-ids-v1',seenPhotos)
+   }
+  }catch{}
+ })();
+ return hostedInit
+}
+async function hostedBatch(limit,token){
+ await initHosted();
+ let eligible=()=>hostedItems.filter(x=>!hostedServed.has(x.id)&&!seenPhotos.includes(x.id));
+ while(eligible().length<Math.min(4,limit)&&hostedBag.length){
+  if(token!==undefined&&token!==generation)return [];
+  let file=hostedBag.pop();
+  try{
+   let r=await fetch(new URL('gallery/'+file,hostedBase),{cache:'no-cache',signal:AbortSignal.timeout(7000)});
+   if(!r.ok)continue;
+   let shard=await r.json();
+   for(let x of shard)if(allowed(x)&&x.id&&x.thumb)hostedItems.push({...x,thumb:new URL(x.thumb,hostedBase).href})
+  }catch{}
+ }
+ if(token!==undefined&&token!==generation)return [];
+ let pool=shuffle(eligible()),selected=[],counts=new Map(),birds=0,recentSet=new Set(recentTaxa.slice(0,24));
+ pool.sort((a,b)=>Number(recentSet.has(a.taxonId))-Number(recentSet.has(b.taxonId)));
+ for(let max of [1,2])for(let x of pool){
+  if(selected.length>=limit)break;
+  if(selected.includes(x)||(counts.get(x.taxonId)||0)>=max)continue;
+  if(x.group==='Aves'&&birds>=Math.max(1,Math.floor(limit/4)))continue;
+  selected.push(x);counts.set(x.taxonId,(counts.get(x.taxonId)||0)+1);if(x.group==='Aves')birds++
+ }
+ for(let x of selected)hostedServed.add(x.id);
+ return selected
+}
 function wakePhotoWaiters(){for(let resolve of photoWaiters.splice(0))resolve()}
 function chooseSpecies(ids,n){
  let shuffled=shuffle([...ids]), recentSet=new Set(recentTaxa.slice(0,24));
@@ -281,6 +324,11 @@ async function fillLivePool(revision){
  if(revision===qualityRevision&&consecutiveFailures<2&&(mammalCount<12||birdCount<4))await round([],[],true);
 }
 async function photoBatch(limit=16,start=true,token){
+ if(!$('strict').checked){
+  let hosted=await hostedBatch(limit,token);
+  if(token!==undefined&&token!==generation)return [];
+  if(hosted.length)return hosted
+ }
  let minimum=Math.min(4,limit);
  let minimumMammals=Math.min(3,Math.max(1,minimum-1));
  if((photoPool.length<minimum||photoPool.filter(x=>x.group==='Mammalia').length<minimumMammals)&&!fillTask&&start){
@@ -459,7 +507,18 @@ $('copyLarge').onclick=()=>copyOriginal(current);
 document.addEventListener('pointerdown',e=>{if(!$('photoMenu').contains(e.target))closePhotoMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhotoMenu()});
 window.addEventListener('scroll',closePhotoMenu,{passive:true});
-function openPhoto(x){closePhotoMenu();current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=[x.credit,x.license].filter(Boolean).join(' · ');$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
+function openPhoto(x){
+ closePhotoMenu();current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;
+ let credit=$('credit');credit.replaceChildren();credit.append(document.createTextNode(x.credit||''));
+ if(x.license){
+  credit.append(document.createTextNode(' · '));
+  if(x.licenseUrl){let a=document.createElement('a');a.href=x.licenseUrl;a.target='_blank';a.rel='noopener';a.textContent=x.license;credit.append(a)}
+  else credit.append(document.createTextNode(x.license))
+ }
+ if(x.licenseUrl)credit.append(document.createTextNode(' · Превью уменьшено'));
+ $('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();
+ resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})
+}
 function render(list){gallery.replaceChildren();list.forEach(tile)}
 async function completeBatch(token,remaining){
  let refilled=false;

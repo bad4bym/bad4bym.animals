@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 41955,
+    "name": "Acinonyx jubatus",
+    "common": "Cheetah",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41659,
+    "name": "Ailuropoda melanoleuca",
+    "common": "Giant Panda",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41653,
+    "name": "Ailurus fulgens",
+    "common": "Red Panda",
+    "group": "Mammalia"
+  },
+  {
+    "id": 522193,
+    "name": "Alces alces",
+    "common": "Moose",
+    "group": "Mammalia"
+  },
+  {
+    "id": 524409,
+    "name": "Camelus bactrianus",
+    "common": "Domestic Bactrian Camel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42042,
+    "name": "Caracal caracal",
+    "common": "Caracal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46179,
+    "name": "Cynomys ludovicianus",
+    "common": "Black-tailed Prairie Dog",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41461,
+    "name": "Delphinapterus leucas",
+    "common": "Beluga",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42909,
+    "name": "Dendrolagus lumholtzi",
+    "common": "Lumholtz's Tree Kangaroo",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43350,
+    "name": "Diceros bicornis",
+    "common": "Black Rhinoceros",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41860,
+    "name": "Enhydra lutris",
+    "common": "Sea Otter",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43330,
+    "name": "Equus zebra",
+    "common": "Mountain Zebra",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42157,
+    "name": "Giraffa camelopardalis",
+    "common": "Northern Giraffe",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43580,
+    "name": "Gorilla gorilla",
+    "common": "Western Gorilla",
+    "group": "Mammalia"
+  },
+  {
+    "id": 74442,
+    "name": "Hydrochoerus hydrochaeris",
+    "common": "Capybara",
+    "group": "Mammalia"
+  },
+  {
+    "id": 121026,
+    "name": "Lama glama",
+    "common": "Llama",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43617,
+    "name": "Lemur catta",
+    "common": "Ring-tailed Lemur",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41777,
+    "name": "Lontra canadensis",
+    "common": "North American River Otter",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43694,
+    "name": "Loxodonta africana",
+    "common": "African Savanna Elephant",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46082,
+    "name": "Marmota marmota",
+    "common": "Alpine Marmot",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41566,
+    "name": "Megaptera novaeangliae",
+    "common": "Humpback Whale",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42223,
+    "name": "Odocoileus virginianus",
+    "common": "White-tailed Deer",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41521,
+    "name": "Orcinus orca",
+    "common": "Orca",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43236,
+    "name": "Ornithorhynchus anatinus",
+    "common": "Platypus",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42029,
+    "name": "Otocolobus manul",
+    "common": "Pallas' Cat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43577,
+    "name": "Pan troglodytes",
+    "common": "Chimpanzee",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41964,
+    "name": "Panthera leo",
+    "common": "Lion",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41970,
+    "name": "Panthera onca",
+    "common": "Jaguar",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41963,
+    "name": "Panthera pardus",
+    "common": "Leopard",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41967,
+    "name": "Panthera tigris",
+    "common": "Tiger",
+    "group": "Mammalia"
+  },
+  {
+    "id": 74831,
+    "name": "Panthera uncia",
+    "common": "Snow Leopard",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1472419,
+    "name": "Petaurus breviceps",
+    "common": "Sugar Glider",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42983,
+    "name": "Phascolarctos cinereus",
+    "common": "Koala",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43582,
+    "name": "Pongo pygmaeus",
+    "common": "Bornean Orangutan",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41663,
+    "name": "Procyon lotor",
+    "common": "Common Raccoon",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42199,
+    "name": "Rangifer tarandus",
+    "common": "Caribou",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42955,
+    "name": "Setonix brachyurus",
+    "common": "Quokka",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41482,
+    "name": "Tursiops truncatus",
+    "common": "Common Bottlenose Dolphin",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41641,
+    "name": "Ursus arctos",
+    "common": "Brown Bear",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43615,
+    "name": "Varecia variegata",
+    "common": "Black-and-white Ruffed Lemur",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43009,
+    "name": "Vombatus ursinus",
+    "common": "Bare-nosed Wombat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42069,
+    "name": "Vulpes vulpes",
+    "common": "Red Fox",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42058,
+    "name": "Vulpes zerda",
+    "common": "Fennec Fox",
+    "group": "Mammalia"
+  },
+  {
+    "id": 2599,
+    "name": "Alcedo atthis",
+    "common": "Common Kingfisher",
+    "group": "Aves"
+  },
+  {
+    "id": 3820,
+    "name": "Aptenodytes forsteri",
+    "common": "Emperor Penguin",
+    "group": "Aves"
+  },
+  {
+    "id": 5074,
+    "name": "Aquila chrysaetos",
+    "common": "Golden Eagle",
+    "group": "Aves"
+  },
+  {
+    "id": 19018,
+    "name": "Ara ararauna",
+    "common": "Blue-and-yellow Macaw",
+    "group": "Aves"
+  },
+  {
+    "id": 19022,
+    "name": "Ara macao",
+    "common": "Scarlet Macaw",
+    "group": "Aves"
+  },
+  {
+    "id": 4338,
+    "name": "Balaeniceps rex",
+    "common": "Shoebill",
+    "group": "Aves"
+  },
+  {
+    "id": 144594,
+    "name": "Bubo scandiacus",
+    "common": "Snowy Owl",
+    "group": "Aves"
+  },
+  {
+    "id": 116834,
+    "name": "Cacatua galerita",
+    "common": "Sulphur-crested Cockatoo",
+    "group": "Aves"
+  },
+  {
+    "id": 8010,
+    "name": "Corvus corax",
+    "common": "Common Raven",
+    "group": "Aves"
+  },
+  {
+    "id": 882,
+    "name": "Gallus gallus",
+    "common": "Red Junglefowl",
+    "group": "Aves"
+  },
+  {
+    "id": 39,
+    "name": "Grus japonensis",
+    "common": "Red-crowned Crane",
+    "group": "Aves"
+  },
+  {
+    "id": 5305,
+    "name": "Haliaeetus leucocephalus",
+    "common": "Bald Eagle",
+    "group": "Aves"
+  },
+  {
+    "id": 1584281,
+    "name": "Lophorina superba",
+    "common": "Vogelkop Lophorina",
+    "group": "Aves"
+  },
+  {
+    "id": 2548,
+    "name": "Megaceryle alcyon",
+    "common": "Belted Kingfisher",
+    "group": "Aves"
+  },
+  {
+    "id": 8178,
+    "name": "Paradisaea apoda",
+    "common": "Greater Bird-of-Paradise",
+    "group": "Aves"
+  },
+  {
+    "id": 1204,
+    "name": "Pavo cristatus",
+    "common": "Indian Peafowl",
+    "group": "Aves"
+  },
+  {
+    "id": 73222,
+    "name": "Phoenicopterus roseus",
+    "common": "Greater Flamingo",
+    "group": "Aves"
+  },
+  {
+    "id": 19269,
+    "name": "Psittacus erithacus",
+    "common": "Gray Parrot",
+    "group": "Aves"
+  },
+  {
+    "id": 18796,
+    "name": "Ramphastos sulfuratus",
+    "common": "Keel-billed Toucan",
+    "group": "Aves"
+  },
+  {
+    "id": 3812,
+    "name": "Spheniscus magellanicus",
+    "common": "Magellanic Penguin",
+    "group": "Aves"
+  },
+  {
+    "id": 5479,
+    "name": "Tockus leucomelas",
+    "common": "Southern Yellow-billed Hornbill",
+    "group": "Aves"
+  },
+  {
+    "id": 20445,
+    "name": "Tyto alba",
+    "common": "Western Barn Owl",
+    "group": "Aves"
+  },
+  {
+    "id": 46017,
+    "name": "Sciurus carolinensis",
+    "common": "Eastern Gray Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42220,
+    "name": "Odocoileus hemionus",
+    "common": "Mule Deer",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43111,
+    "name": "Sylvilagus floridanus",
+    "common": "Eastern Cottontail",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46020,
+    "name": "Sciurus niger",
+    "common": "Eastern Fox Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42051,
+    "name": "Canis latrans",
+    "common": "Coyote",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46217,
+    "name": "Tamias striatus",
+    "common": "Eastern Chipmunk",
+    "group": "Mammalia"
+  },
+  {
+    "id": 118552,
+    "name": "Felis catus",
+    "common": "Domestic Cat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46260,
+    "name": "Tamiasciurus hudsonicus",
+    "common": "American Red Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46001,
+    "name": "Sciurus vulgaris",
+    "common": "Eurasian Red Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42184,
+    "name": "Capreolus capreolus",
+    "common": "Western Roe Deer",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43794,
+    "name": "Castor canadensis",
+    "common": "American Beaver",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41638,
+    "name": "Ursus americanus",
+    "common": "American Black Bear",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42652,
+    "name": "Didelphis virginiana",
+    "common": "Virginia Opossum",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46095,
+    "name": "Marmota monax",
+    "common": "Groundhog",
+    "group": "Mammalia"
+  },
+  {
+    "id": 180007,
+    "name": "Otospermophilus beecheyi",
+    "common": "California Ground Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41708,
+    "name": "Phoca vitulina",
+    "common": "Harbor Seal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 204114,
+    "name": "Cervus canadensis",
+    "common": "Wapiti",
+    "group": "Mammalia"
+  },
+  {
+    "id": 45763,
+    "name": "Ondatra zibethicus",
+    "common": "Common Muskrat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42134,
+    "name": "Sus scrofa",
+    "common": "Wild Boar",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43151,
+    "name": "Oryctolagus cuniculus",
+    "common": "European Rabbit",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43115,
+    "name": "Sylvilagus audubonii",
+    "common": "Desert Cottontail",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41976,
+    "name": "Lynx rufus",
+    "common": "Bobcat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41880,
+    "name": "Mephitis mephitis",
+    "common": "Striped Skunk",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43042,
+    "name": "Erinaceus europaeus",
+    "common": "Common Hedgehog",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43128,
+    "name": "Lepus europaeus",
+    "common": "Brown Hare",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41740,
+    "name": "Zalophus californianus",
+    "common": "California Sea Lion",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42076,
+    "name": "Urocyon cinereoargenteus",
+    "common": "Gray Fox",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43997,
+    "name": "Myocastor coypus",
+    "common": "Coypu",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1647419,
+    "name": "Dasypus mexicanus",
+    "common": "Mexican Long-nosed Armadillo",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42888,
+    "name": "Macropus giganteus",
+    "common": "Eastern Grey Kangaroo",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42391,
+    "name": "Ovis canadensis",
+    "common": "Bighorn Sheep",
+    "group": "Mammalia"
+  },
+  {
+    "id": 44026,
+    "name": "Erethizon dorsatum",
+    "common": "North American Porcupine",
+    "group": "Mammalia"
+  },
+  {
+    "id": 180008,
+    "name": "Otospermophilus variegatus",
+    "common": "Rock Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41673,
+    "name": "Nasua narica",
+    "common": "White-nosed Coati",
+    "group": "Mammalia"
+  },
+  {
+    "id": 47144,
+    "name": "Canis familiaris",
+    "common": "Domestic Dog",
+    "group": "Mammalia"
+  },
+  {
+    "id": 208700,
+    "name": "Bos bison",
+    "common": "American Bison",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43793,
+    "name": "Castor fiber",
+    "common": "Eurasian Beaver",
+    "group": "Mammalia"
+  },
+  {
+    "id": 180010,
+    "name": "Callospermophilus lateralis",
+    "common": "Common Golden-mantled Ground Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 44576,
+    "name": "Rattus norvegicus",
+    "common": "Brown Rat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43239,
+    "name": "Tachyglossus aculeatus",
+    "common": "Short-beaked Echidna",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42429,
+    "name": "Antilocapra americana",
+    "common": "Pronghorn",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42808,
+    "name": "Trichosurus vulpecula",
+    "common": "Common Brushtail Possum",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43459,
+    "name": "Macaca fascicularis",
+    "common": "Long-tailed Macaque",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1264432,
+    "name": "Neogale vison",
+    "common": "American Mink",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43130,
+    "name": "Lepus californicus",
+    "common": "Black-tailed Jackrabbit",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43335,
+    "name": "Equus quagga",
+    "common": "Plains Zebra",
+    "group": "Mammalia"
+  },
+  {
+    "id": 204113,
+    "name": "Cervus elaphus",
+    "common": "Red Deer",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46086,
+    "name": "Marmota flaviventris",
+    "common": "Yellow-bellied Marmot",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46970,
+    "name": "Talpa europaea",
+    "common": "European Mole",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42973,
+    "name": "Wallabia bicolor",
+    "common": "Swamp Wallaby",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43132,
+    "name": "Lepus americanus",
+    "common": "Snowshoe Hare",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46023,
+    "name": "Sciurus griseus",
+    "common": "Western Gray Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42113,
+    "name": "Pecari tajacu",
+    "common": "Collared Peccary",
+    "group": "Mammalia"
+  },
+  {
+    "id": 855297,
+    "name": "Meles meles",
+    "common": "European Badger",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42278,
+    "name": "Aepyceros melampus",
+    "common": "Impala",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46259,
+    "name": "Tamiasciurus douglasii",
+    "common": "Douglas's Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43712,
+    "name": "Dasyprocta punctata",
+    "common": "Central American Agouti",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41733,
+    "name": "Halichoerus grypus",
+    "common": "Grey Seal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42149,
+    "name": "Hippopotamus amphibius",
+    "common": "Common Hippopotamus",
+    "group": "Mammalia"
+  },
+  {
+    "id": 63113,
+    "name": "Blarina brevicauda",
+    "common": "Northern Short-tailed Shrew",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42775,
+    "name": "Pseudocheirus peregrinus",
+    "common": "Eastern Ring-tailed Possum",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42405,
+    "name": "Syncerus caffer",
+    "common": "African Buffalo",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42122,
+    "name": "Phacochoerus africanus",
+    "common": "Common Warthog",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43436,
+    "name": "Alouatta palliata",
+    "common": "Mantled Howler Monkey",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42161,
+    "name": "Dama dama",
+    "common": "European Fallow Deer",
+    "group": "Mammalia"
+  },
+  {
+    "id": 209233,
+    "name": "Equus caballus",
+    "common": "Domestic Horse",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42007,
+    "name": "Puma concolor",
+    "common": "Mountain Lion",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1510571,
+    "name": "Giraffa giraffa",
+    "common": "Southern Giraffe",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42347,
+    "name": "Rupicapra rupicapra",
+    "common": "Northern Chamois",
+    "group": "Mammalia"
+  },
+  {
+    "id": 47067,
+    "name": "Bradypus variegatus",
+    "common": "Brown-throated Three-toed Sloth",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1453431,
+    "name": "Notamacropus rufogriseus",
+    "common": "Red-necked Wallaby",
+    "group": "Mammalia"
+  },
+  {
+    "id": 68137,
+    "name": "Chlorocebus pygerythrus",
+    "common": "Vervet Monkey",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43188,
+    "name": "Ochotona princeps",
+    "common": "American Pika",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42881,
+    "name": "Macropus fuliginosus",
+    "common": "Western Grey Kangaroo",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42280,
+    "name": "Connochaetes taurinus",
+    "common": "Common Wildebeest",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42048,
+    "name": "Canis lupus",
+    "common": "Gray Wolf",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41728,
+    "name": "Mirounga angustirostris",
+    "common": "Northern Elephant Seal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 45952,
+    "name": "Callosciurus erythraeus",
+    "common": "Pallas' Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1369296,
+    "name": "Cebus imitator",
+    "common": "Central American White-faced Capuchin",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42339,
+    "name": "Tragelaphus strepsiceros",
+    "common": "Greater Kudu",
+    "group": "Mammalia"
+  },
+  {
+    "id": 44575,
+    "name": "Rattus rattus",
+    "common": "Black Rat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42328,
+    "name": "Kobus ellipsiprymnus",
+    "common": "Waterbuck",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43048,
+    "name": "Erinaceus roumanicus",
+    "common": "Northern White-breasted Hedgehog",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41526,
+    "name": "Delphinus delphis",
+    "common": "Common Dolphin",
+    "group": "Mammalia"
+  },
+  {
+    "id": 57556,
+    "name": "Papio ursinus",
+    "common": "Chacma Baboon",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43102,
+    "name": "Sylvilagus palustris",
+    "common": "Marsh Rabbit",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46316,
+    "name": "Trichechus manatus",
+    "common": "West Indian Manatee",
+    "group": "Mammalia"
+  },
+  {
+    "id": 44705,
+    "name": "Mus musculus",
+    "common": "House Mouse",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43411,
+    "name": "Ateles geoffroyi",
+    "common": "Central American Spider Monkey",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43112,
+    "name": "Sylvilagus bachmani",
+    "common": "Brush Rabbit",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41752,
+    "name": "Arctocephalus forsteri",
+    "common": "Long-nosed Fur Seal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43460,
+    "name": "Macaca mulatta",
+    "common": "Rhesus Macaque",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41886,
+    "name": "Crocuta crocuta",
+    "common": "Spotted Hyena",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42414,
+    "name": "Oreamnos americanus",
+    "common": "Mountain Goat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43086,
+    "name": "Procavia capensis",
+    "common": "Rock Hyrax",
+    "group": "Mammalia"
+  },
+  {
+    "id": 179998,
+    "name": "Urocitellus columbianus",
+    "common": "Columbian Ground Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41738,
+    "name": "Zalophus wollebaeki",
+    "common": "Galápagos Sea Lion",
+    "group": "Mammalia"
+  },
+  {
+    "id": 123070,
+    "name": "Capra hircus",
+    "common": "Domestic Goat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42166,
+    "name": "Axis axis",
+    "common": "Chital",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42210,
+    "name": "Cervus nippon",
+    "common": "Sika Deer",
+    "group": "Mammalia"
+  },
+  {
+    "id": 45945,
+    "name": "Callosciurus notatus",
+    "common": "Plantain Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41755,
+    "name": "Eumetopias jubatus",
+    "common": "Steller Sea Lion",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42357,
+    "name": "Capra ibex",
+    "common": "Alpine Ibex",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41761,
+    "name": "Otaria flavescens",
+    "common": "South American Sea Lion",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41676,
+    "name": "Bassariscus astutus",
+    "common": "Ringtail",
+    "group": "Mammalia"
+  },
+  {
+    "id": 40509,
+    "name": "Eptesicus fuscus",
+    "common": "Big Brown Bat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41850,
+    "name": "Lutra lutra",
+    "common": "Eurasian Otter",
+    "group": "Mammalia"
+  },
+  {
+    "id": 47101,
+    "name": "Choloepus hoffmanni",
+    "common": "Hoffmann's Two-toed Sloth",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41742,
+    "name": "Arctocephalus pusillus",
+    "common": "Brown Fur Seal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46087,
+    "name": "Marmota caligata",
+    "common": "Hoary Marmot",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43697,
+    "name": "Elephas maximus",
+    "common": "Asian Elephant",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1431867,
+    "name": "Tragelaphus sylvaticus",
+    "common": "Southern Bushbuck",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42187,
+    "name": "Muntiacus reevesi",
+    "common": "Reeves's Muntjac",
+    "group": "Mammalia"
+  },
+  {
+    "id": 46255,
+    "name": "Ammospermophilus leucurus",
+    "common": "White-tailed Antelope Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1210966,
+    "name": "Lupulella mesomelas",
+    "common": "Black-backed Jackal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 40905,
+    "name": "Pteropus poliocephalus",
+    "common": "Grey-headed Flying-fox",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43145,
+    "name": "Lepus townsendii",
+    "common": "White-tailed Jackrabbit",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43348,
+    "name": "Ceratotherium simum",
+    "common": "White Rhinoceros",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1510574,
+    "name": "Giraffa tippelskirchi",
+    "common": "Maasai Giraffe",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1511713,
+    "name": "Otospermophilus douglasii",
+    "common": "Douglas's Ground Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 75053,
+    "name": "Rusa unicolor",
+    "common": "Sambar",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42418,
+    "name": "Alcelaphus buselaphus",
+    "common": "Hartebeest",
+    "group": "Mammalia"
+  },
+  {
+    "id": 148030,
+    "name": "Equus asinus",
+    "common": "Donkey",
+    "group": "Mammalia"
+  },
+  {
+    "id": 43450,
+    "name": "Macaca cyclopis",
+    "common": "Formosan Rock Macaque",
+    "group": "Mammalia"
+  },
+  {
+    "id": 225743,
+    "name": "Neotamias minimus",
+    "common": "Least Chipmunk",
+    "group": "Mammalia"
+  },
+  {
+    "id": 74832,
+    "name": "Papio anubis",
+    "common": "Olive Baboon",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41670,
+    "name": "Nasua nasua",
+    "common": "South American Coati",
+    "group": "Mammalia"
+  },
+  {
+    "id": 75192,
+    "name": "Tragelaphus oryx",
+    "common": "Common Eland",
+    "group": "Mammalia"
+  },
+  {
+    "id": 179988,
+    "name": "Ictidomys tridecemlineatus",
+    "common": "Thirteen-lined Ground Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41800,
+    "name": "Martes foina",
+    "common": "Stone Marten",
+    "group": "Mammalia"
+  },
+  {
+    "id": 851014,
+    "name": "Canis aureus",
+    "common": "Golden Jackal",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1264431,
+    "name": "Neogale frenata",
+    "common": "Long-tailed Weasel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 45936,
+    "name": "Funambulus pennantii",
+    "common": "Five-striped Palm Squirrel",
+    "group": "Mammalia"
+  },
+  {
+    "id": 41789,
+    "name": "Taxidea taxus",
+    "common": "American Badger",
+    "group": "Mammalia"
+  },
+  {
+    "id": 1431273,
+    "name": "Clethrionomys glareolus",
+    "common": "Bank Vole",
+    "group": "Mammalia"
+  },
+  {
+    "id": 44902,
+    "name": "Sigmodon hispidus",
+    "common": "Hispid Cotton Rat",
+    "group": "Mammalia"
+  },
+  {
+    "id": 42240,
+    "name": "Lama guanicoe",
+    "common": "Guanaco",
+    "group": "Mammalia"
+  },
+  {
+    "id": 6930,
+    "name": "Anas platyrhynchos",
+    "common": "Mallard",
+    "group": "Aves"
+  },
+  {
+    "id": 13858,
+    "name": "Passer domesticus",
+    "common": "House Sparrow",
+    "group": "Aves"
+  },
+  {
+    "id": 7089,
+    "name": "Branta canadensis",
+    "common": "Canada Goose",
+    "group": "Aves"
+  },
+  {
+    "id": 4956,
+    "name": "Ardea herodias",
+    "common": "Great Blue Heron",
+    "group": "Aves"
+  },
+  {
+    "id": 3017,
+    "name": "Columba livia",
+    "common": "Rock Pigeon",
+    "group": "Aves"
+  },
+  {
+    "id": 12727,
+    "name": "Turdus migratorius",
+    "common": "American Robin",
+    "group": "Aves"
+  },
+  {
+    "id": 144455,
+    "name": "Ardea alba",
+    "common": "Great Egret",
+    "group": "Aves"
+  },
+  {
+    "id": 9083,
+    "name": "Cardinalis cardinalis",
+    "common": "Northern Cardinal",
+    "group": "Aves"
+  },
+  {
+    "id": 5212,
+    "name": "Buteo jamaicensis",
+    "common": "Red-tailed Hawk",
+    "group": "Aves"
+  },
+  {
+    "id": 199840,
+    "name": "Haemorhous mexicanus",
+    "common": "House Finch",
+    "group": "Aves"
+  },
+  {
+    "id": 14850,
+    "name": "Sturnus vulgaris",
+    "common": "European Starling",
+    "group": "Aves"
+  },
+  {
+    "id": 3454,
+    "name": "Zenaida macroura",
+    "common": "Mourning Dove",
+    "group": "Aves"
+  },
+  {
+    "id": 9744,
+    "name": "Agelaius phoeniceus",
+    "common": "Red-winged Blackbird",
+    "group": "Aves"
+  },
+  {
+    "id": 4756,
+    "name": "Cathartes aura",
+    "common": "Turkey Vulture",
+    "group": "Aves"
+  },
+  {
+    "id": 4954,
+    "name": "Ardea cinerea",
+    "common": "Grey Heron",
+    "group": "Aves"
+  },
+  {
+    "id": 9100,
+    "name": "Melospiza melodia",
+    "common": "Song Sparrow",
+    "group": "Aves"
+  },
+  {
+    "id": 10094,
+    "name": "Junco hyemalis",
+    "common": "Dark-eyed Junco",
+    "group": "Aves"
+  },
+  {
+    "id": 145245,
+    "name": "Setophaga coronata",
+    "common": "Yellow-rumped Warbler",
+    "group": "Aves"
+  },
+  {
+    "id": 14886,
+    "name": "Mimus polyglottos",
+    "common": "Northern Mockingbird",
+    "group": "Aves"
+  },
+  {
+    "id": 203153,
+    "name": "Parus major",
+    "common": "Great Tit",
+    "group": "Aves"
+  },
+  {
+    "id": 116999,
+    "name": "Pandion haliaetus",
+    "common": "Osprey",
+    "group": "Aves"
+  },
+  {
+    "id": 11901,
+    "name": "Hirundo rustica",
+    "common": "Barn Swallow",
+    "group": "Aves"
+  },
+  {
+    "id": 12716,
+    "name": "Turdus merula",
+    "common": "Eurasian Blackbird",
+    "group": "Aves"
+  },
+  {
+    "id": 1454382,
+    "name": "Nannopterum auritum",
+    "common": "Double-crested Cormorant",
+    "group": "Aves"
+  },
+  {
+    "id": 792988,
+    "name": "Dryobates pubescens",
+    "common": "Downy Woodpecker",
+    "group": "Aves"
+  },
+  {
+    "id": 13695,
+    "name": "Motacilla alba",
+    "common": "White Wagtail",
+    "group": "Aves"
+  },
+  {
+    "id": 906,
+    "name": "Meleagris gallopavo",
+    "common": "Wild Turkey",
+    "group": "Aves"
+  },
+  {
+    "id": 6921,
+    "name": "Cygnus olor",
+    "common": "Mute Swan",
+    "group": "Aves"
+  },
+  {
+    "id": 4981,
+    "name": "Nycticorax nycticorax",
+    "common": "Black-crowned Night Heron",
+    "group": "Aves"
+  },
+  {
+    "id": 145310,
+    "name": "Spinus tristis",
+    "common": "American Goldfinch",
+    "group": "Aves"
+  },
+  {
+    "id": 4940,
+    "name": "Egretta thula",
+    "common": "Snowy Egret",
+    "group": "Aves"
+  },
+  {
+    "id": 482,
+    "name": "Fulica atra",
+    "common": "Eurasian Coot",
+    "group": "Aves"
+  },
+  {
+    "id": 144510,
+    "name": "Chroicocephalus ridibundus",
+    "common": "Black-headed Gull",
+    "group": "Aves"
+  },
+  {
+    "id": 8229,
+    "name": "Cyanocitta cristata",
+    "common": "Blue Jay",
+    "group": "Aves"
+  },
+  {
+    "id": 10070,
+    "name": "Fringilla coelebs",
+    "common": "Common Chaffinch",
+    "group": "Aves"
+  },
+  {
+    "id": 5206,
+    "name": "Buteo lineatus",
+    "common": "Red-shouldered Hawk",
+    "group": "Aves"
+  },
+  {
+    "id": 891696,
+    "name": "Pica pica",
+    "common": "Eurasian Magpie",
+    "group": "Aves"
+  },
+  {
+    "id": 9607,
+    "name": "Quiscalus mexicanus",
+    "common": "Great-tailed Grackle",
+    "group": "Aves"
+  },
+  {
+    "id": 4270,
+    "name": "Phalacrocorax carbo",
+    "common": "Great Cormorant",
+    "group": "Aves"
+  },
+  {
+    "id": 8021,
+    "name": "Corvus brachyrhynchos",
+    "common": "American Crow",
+    "group": "Aves"
+  },
+  {
+    "id": 4364,
+    "name": "Larus delawarensis",
+    "common": "Ring-billed Gull",
+    "group": "Aves"
+  },
+  {
+    "id": 3048,
+    "name": "Columba palumbus",
+    "common": "Common Wood-Pigeon",
+    "group": "Aves"
+  },
+  {
+    "id": 473,
+    "name": "Fulica americana",
+    "common": "American Coot",
+    "group": "Aves"
+  },
+  {
+    "id": 2969,
+    "name": "Streptopelia decaocto",
+    "common": "Eurasian Collared-Dove",
+    "group": "Aves"
+  },
+  {
+    "id": 13094,
+    "name": "Erithacus rubecula",
+    "common": "European Robin",
+    "group": "Aves"
+  },
+  {
+    "id": 18236,
+    "name": "Colaptes auratus",
+    "common": "Northern Flicker",
+    "group": "Aves"
+  },
+  {
+    "id": 1579017,
+    "name": "Astur cooperii",
+    "common": "Cooper's Hawk",
+    "group": "Aves"
+  },
+  {
+    "id": 9176,
+    "name": "Zonotrichia leucophrys",
+    "common": "White-crowned Sparrow",
+    "group": "Aves"
+  },
+  {
+    "id": 204472,
+    "name": "Buteo buteo",
+    "common": "Common Buzzard",
+    "group": "Aves"
+  },
+  {
+    "id": 12942,
+    "name": "Sialia sialis",
+    "common": "Eastern Bluebird",
+    "group": "Aves"
+  },
+  {
+    "id": 4328,
+    "name": "Pelecanus occidentalis",
+    "common": "Brown Pelican",
+    "group": "Aves"
+  },
+  {
+    "id": 13851,
+    "name": "Passer montanus",
+    "common": "Eurasian Tree Sparrow",
+    "group": "Aves"
+  },
+  {
+    "id": 144849,
+    "name": "Cyanistes caeruleus",
+    "common": "Eurasian Blue Tit",
+    "group": "Aves"
+  },
+  {
+    "id": 4793,
+    "name": "Charadrius vociferus",
+    "common": "Killdeer",
+    "group": "Aves"
+  },
+  {
+    "id": 144815,
+    "name": "Poecile atricapillus",
+    "common": "Black-capped Chickadee",
+    "group": "Aves"
+  },
+  {
+    "id": 144757,
+    "name": "Corvus cornix",
+    "common": "Hooded Crow",
+    "group": "Aves"
+  },
+  {
+    "id": 17871,
+    "name": "Dendrocopos major",
+    "common": "Great Spotted Woodpecker",
+    "group": "Aves"
+  },
+  {
+    "id": 558438,
+    "name": "Spatula clypeata",
+    "common": "Northern Shoveler",
+    "group": "Aves"
+  },
+  {
+    "id": 5020,
+    "name": "Butorides virescens",
+    "common": "Green Heron",
+    "group": "Aves"
+  },
+  {
+    "id": 18205,
+    "name": "Melanerpes carolinus",
+    "common": "Red-bellied Woodpecker",
+    "group": "Aves"
+  },
+  {
+    "id": 4765,
+    "name": "Coragyps atratus",
+    "common": "Black Vulture",
+    "group": "Aves"
+  },
+  {
+    "id": 472766,
+    "name": "Falco tinnunculus",
+    "common": "Eurasian Kestrel",
+    "group": "Aves"
+  },
+  {
+    "id": 4943,
+    "name": "Egretta garzetta",
+    "common": "Little Egret",
+    "group": "Aves"
+  },
+  {
+    "id": 7004,
+    "name": "Mergus merganser",
+    "common": "Common Merganser",
+    "group": "Aves"
+  },
+  {
+    "id": 201282,
+    "name": "Gallinula chloropus",
+    "common": "Eurasian Moorhen",
+    "group": "Aves"
+  },
+  {
+    "id": 4665,
+    "name": "Falco sparverius",
+    "common": "American Kestrel",
+    "group": "Aves"
+  },
+  {
+    "id": 6937,
+    "name": "Anas crecca",
+    "common": "Green-winged Teal",
+    "group": "Aves"
+  },
+  {
+    "id": 5268,
+    "name": "Milvus migrans",
+    "common": "Black Kite",
+    "group": "Aves"
+  },
+  {
+    "id": 7107,
+    "name": "Aix sponsa",
+    "common": "Wood Duck",
+    "group": "Aves"
+  },
+  {
+    "id": 558439,
+    "name": "Mareca strepera",
+    "common": "Gadwall",
+    "group": "Aves"
+  },
+  {
+    "id": 9135,
+    "name": "Spizella passerina",
+    "common": "Chipping Sparrow",
+    "group": "Aves"
+  },
+  {
+    "id": 9184,
+    "name": "Zonotrichia albicollis",
+    "common": "White-throated Sparrow",
+    "group": "Aves"
+  },
+  {
+    "id": 6317,
+    "name": "Calypte anna",
+    "common": "Anna's Hummingbird",
+    "group": "Aves"
+  },
+  {
+    "id": 17008,
+    "name": "Sayornis phoebe",
+    "common": "Eastern Phoebe",
+    "group": "Aves"
+  },
+  {
+    "id": 7428,
+    "name": "Bombycilla cedrorum",
+    "common": "Cedar Waxwing",
+    "group": "Aves"
+  },
+  {
+    "id": 9398,
+    "name": "Carduelis carduelis",
+    "common": "European Goldfinch",
+    "group": "Aves"
+  },
+  {
+    "id": 4208,
+    "name": "Podiceps cristatus",
+    "common": "Great Crested Grebe",
+    "group": "Aves"
+  },
+  {
+    "id": 14801,
+    "name": "Sitta carolinensis",
+    "common": "White-breasted Nuthatch",
+    "group": "Aves"
+  },
+  {
+    "id": 145308,
+    "name": "Spinus psaltria",
+    "common": "Lesser Goldfinch",
+    "group": "Aves"
+  },
+  {
+    "id": 3751,
+    "name": "Eudocimus albus",
+    "common": "White Ibis",
+    "group": "Aves"
+  },
+  {
+    "id": 17013,
+    "name": "Sayornis nigricans",
+    "common": "Black Phoebe",
+    "group": "Aves"
+  },
+  {
+    "id": 3460,
+    "name": "Zenaida asiatica",
+    "common": "White-winged Dove",
+    "group": "Aves"
+  },
+  {
+    "id": 9602,
+    "name": "Quiscalus quiscula",
+    "common": "Common Grackle",
+    "group": "Aves"
+  },
+  {
+    "id": 12707,
+    "name": "Turdus pilaris",
+    "common": "Fieldfare",
+    "group": "Aves"
+  },
+  {
+    "id": 6990,
+    "name": "Bucephala clangula",
+    "common": "Common Goldeneye",
+    "group": "Aves"
+  },
+  {
+    "id": 4246,
+    "name": "Podilymbus podiceps",
+    "common": "Pied-billed Grebe",
+    "group": "Aves"
+  },
+  {
+    "id": 411086,
+    "name": "Ardea ibis",
+    "common": "Western Cattle-Egret",
+    "group": "Aves"
+  },
+  {
+    "id": 144514,
+    "name": "Leucophaeus atricilla",
+    "common": "Laughing Gull",
+    "group": "Aves"
+  },
+  {
+    "id": 8088,
+    "name": "Garrulus glandarius",
+    "common": "Eurasian Jay",
+    "group": "Aves"
+  },
+  {
+    "id": 6993,
+    "name": "Bucephala albeola",
+    "common": "Bufflehead",
+    "group": "Aves"
+  },
+  {
+    "id": 10373,
+    "name": "Molothrus ater",
+    "common": "Brown-headed Cowbird",
+    "group": "Aves"
+  },
+  {
+    "id": 16447,
+    "name": "Pyrocephalus rubinus",
+    "common": "Vermilion Flycatcher",
+    "group": "Aves"
+  },
+  {
+    "id": 336399,
+    "name": "Coloeus monedula",
+    "common": "Eurasian Jackdaw",
+    "group": "Aves"
+  },
+  {
+    "id": 14995,
+    "name": "Dumetella carolinensis",
+    "common": "Gray Catbird",
+    "group": "Aves"
+  },
+  {
+    "id": 1289388,
+    "name": "Corthylio calendula",
+    "common": "Ruby-crowned Kinglet",
+    "group": "Aves"
+  },
+  {
+    "id": 7018,
+    "name": "Anser anser",
+    "common": "Greylag Goose",
+    "group": "Aves"
+  },
+  {
+    "id": 72486,
+    "name": "Alopochen aegyptiaca",
+    "common": "Egyptian Goose",
+    "group": "Aves"
+  },
+  {
+    "id": 6432,
+    "name": "Archilochus colubris",
+    "common": "Ruby-throated Hummingbird",
+    "group": "Aves"
+  }
+]
