@@ -18,7 +18,7 @@ button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
 .tools>button,.tools summary{background:#fff;border:1px solid #cdd0c7;border-radius:9px;box-shadow:0 2px 8px #0001;padding:8px 11px;list-style:none}
 .tools summary::-webkit-details-marker{display:none}.tools details{position:relative}.menu{position:absolute;right:0;bottom:42px;background:#fff;border:1px solid #cdd0c7;border-radius:10px;box-shadow:0 5px 20px #0002;padding:12px;min-width:175px;display:grid;gap:8px}
 .menu label{display:flex;align-items:center;gap:7px;font-weight:600}.menu button{text-align:left}.tools button:disabled{opacity:.55;cursor:wait}
-.menu{width:245px;max-height:75vh;overflow:auto}.setting small{display:block;color:#626860;font-size:12px;line-height:1.35;margin:3px 0 0 25px}
+.menu{width:175px;max-height:75vh;overflow:auto}
 dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;background:#fff;color:#30352f}dialog::backdrop{background:#000a}dialog img{display:block;max-width:90vw;max-height:74vh;object-fit:contain}dialog .row{display:flex;gap:12px;align-items:center;padding-top:9px;flex-wrap:wrap}dialog a{color:#315c45}dialog button{border:1px solid #ccc;background:white;border-radius:6px;padding:6px 10px}
 @media(max-width:850px){#gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:64px}.a,.b,.d{grid-column:span 3}.c{grid-column:span 2}.e{grid-column:span 4}}
 @media(max-width:480px){#gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:54px;gap:4px;padding:4px}.a,.b,.c,.d,.e{grid-column:span 2}}
@@ -32,8 +32,8 @@ dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;b
 <details id="settings"><summary title="Настройки" aria-label="Настройки">⋯</summary>
 <div class="menu">
 <button id="shuffle">Перемешать</button><button id="fav">♡ Избранное</button>
-<div class="setting"><label><input id="gif" type="checkbox" checked aria-describedby="gifHelp"> GIF</label><small id="gifHelp">Добавляет анимированные изображения, если найдены подходящие.</small></div>
-<div class="setting"><label><input id="auto" type="checkbox" checked aria-describedby="autoHelp"> Автоподгрузка</label><small id="autoHelp">Загружает новую партию при прокрутке вниз. Можно выключить.</small></div>
+<div class="setting"><label><input id="gif" type="checkbox"> GIF</label></div>
+<div class="setting"><label><input id="auto" type="checkbox" checked> Автоподгрузка</label></div>
 </div></details></div>
 <dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
 <script>
@@ -47,7 +47,7 @@ const catalog={
  Mollusca:'Common octopus|Nautilus|Flamboyant cuttlefish|Blue-ringed octopus|Sea angel|Giant African snail|Leaf sheep|Giant squid|Vampire squid|Dumbo octopus|Coconut octopus|Giant Pacific octopus|Giant clam|Chambered nautilus|Spanish dancer (sea slug)|Blue dragon (sea slug)|Cone snail|Violet sea snail|Common cuttlefish|Ramshorn snail'
 };
 const groups=Object.keys(catalog), sizes=['a','b','c','d','e'];
-const blocked=/\b(dead|death|died|carcass|corpse|roadkill|killed|decompos\w*|skull|skeleton|dried|blood|injur\w*|dissect\w*|predation|feeding|hunt\w*|prey|gore)\b|мертв|мёртв|труп|кров|скелет|разлож/i;
+const blocked=/\b(dead|death|died|carcass\w*|corpse\w*|roadkill|killed|decompos\w*|skulls?|skeleton\w*|dried|blood\w*|injur\w*|dissect\w*|necrops\w*|autopsy|anatomy|anatomical|mutilat\w*|wound\w*|bleed\w*|gore|gruesome|surg\w*|amputat\w*|predation|feeding|hunt\w*|prey|eviscerat\w*|entrails|viscera|taxiderm\w*|specimen\w*|preserved|formalin|stomach contents|parasite\w*|infest\w*|nude|sexual\w*|porn\w*)\b|мертв|мёртв|труп|кров|скелет|разлож|вскрыт|расчлен|ранен|падал|препарат|паразит|порн/i;
 const arthropod=/\b(arthropod\w*|arthropoda|insect\w*|arachnid\w*|arachnida|araneae|amblypygi|scorpiones|opiliones|acari|acarina|solifugae|uropygI|crustacea\w*|myriapoda|chilopoda|diplopoda|spider\w*|scorpion\w*|tarantula\w*|whip spider|harvestm[ae]n|vinegaroon\w*|ticks?|mites?|butterfl\w*|moths?|beetles?|mosquito\w*|wasps?|dragonfl\w*|caterpillar\w*|centipede\w*|millipede\w*|crabs?|lobsters?|shrimps?|prawns?|crayfish|krill|barnacles?|copepods?|isopods?|amphipods?|ostracods?|fleas?|aphids?|ants?|honeybees?|bees?|cockroach\w*|mantis|silverfish|woodlice|horseshoe crab)\b/i;
 const key=s=>String(s||'').toLowerCase().replace(/[_\s]+/g,' ').trim();
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -56,7 +56,6 @@ function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{retu
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 try{$('auto').checked=localStorage.getItem('animal-gallery-auto:'+location.pathname)!=='false'}catch{}
 $('auto').onchange=()=>write('animal-gallery-auto:'+location.pathname,$('auto').checked);
-// Browser storage is local to each visitor. Scope it to this published site.
 const sitePath=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
 const favoritesKey=location.protocol==='file:'?'animal-gallery-saved':'animal-gallery-saved-v3:'+sitePath;
 function acceptable(x){return groups.includes(x.group)&&!arthropod.test([x.name,x.description].join(' '))}
@@ -65,7 +64,7 @@ let cards=[], current=null, showingFav=false, running=false, generation=0, prepa
 async function json(url){
  let r=await fetch(url,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()
 }
-function allowed(x){return acceptable(x)&&!blocked.test([x.name,x.description,x.credit].join(' '))}
+function allowed(x){return acceptable(x)&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
 function selection(){
  let lists=groups.map(group=>shuffle(catalog[group].split('|').map(title=>({title,group}))));
  let fresh=[],older=[];
@@ -81,7 +80,7 @@ async function wiki(){
  for(let n of [...(d.query?.normalized||[]),...(d.query?.redirects||[])]){let v=lookup.get(key(n.from));if(v)lookup.set(key(n.to),v)}
  return shuffle(Object.values(d.query?.pages||{})).filter(p=>p.thumbnail?.source&&lookup.has(key(p.title))).map(p=>({
   id:'wiki'+p.pageid,group:lookup.get(key(p.title)).group,name:p.title,description:lookup.get(key(p.title)).title,
-  img:p.thumbnail.source,thumb:p.thumbnail.source,link:p.pageimage?'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(p.pageimage):p.fullurl||'https://en.wikipedia.org/?curid='+p.pageid,credit:'Wikipedia · автор и лицензия на странице файла'
+  img:p.thumbnail.source,thumb:p.thumbnail.source,filename:p.pageimage||'',link:p.pageimage?'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(p.pageimage):p.fullurl||'https://en.wikipedia.org/?curid='+p.pageid,credit:'Wikipedia · автор и лицензия на странице файла'
  })).filter(allowed)
 }
 async function nature(group){
@@ -103,12 +102,11 @@ async function animation(){
   let i=p.imageinfo?.[0], title=p.title.replace(/^File:/i,'').replace(/_/g,' ');
   if(!i||i.mime!=='image/gif'||i.size>2000000||!key(title).includes(key(term)))continue;
   let metadata=JSON.stringify(i.extmetadata||{}).replace(/<[^>]*>/g,' ');
-  if(arthropod.test(title+' '+metadata)||blocked.test(title)||/logo|seal of|flag|coat of arms|map|diagram|icon/i.test(title))continue;
+  if(arthropod.test(title+' '+metadata)||blocked.test((title+' '+metadata).replace(/[_-]+/g,' '))||/logo|seal of|flag|coat of arms|map|diagram|icon/i.test(title))continue;
   return [{id:'gif'+p.pageid,group:x.group,name:title,description:x.title,img:i.url,thumb:i.url,link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title),credit:'Wikimedia Commons',gif:true}]
  }
  return []
 }
-// Prepare only metadata in advance. Images load when they enter the viewport.
 function prepare(){
  let chosen=shuffle([...groups]).slice(0,2);
  return {main:wiki().catch(()=>[]),extra:Promise.all([...chosen.map(g=>nature(g).catch(()=>[])),animation().catch(()=>[])]).then(a=>a.flat())}
@@ -153,7 +151,6 @@ async function load(reset){
  let main=await batch.main;
  if(reset&&main.length){cards=[];gallery.replaceChildren();window.scrollTo(0,0)}
  let n=add(main,40);
- // Other sources never hold up the controls once the main batch is ready.
  if(n){
   $('status').textContent='';running=false;$('new').disabled=$('more').disabled=false;
   scheduleWarm();
