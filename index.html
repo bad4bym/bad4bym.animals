@@ -33,7 +33,6 @@ dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;b
 <div class="menu">
 <button id="shuffle">Перемешать</button><button id="fav">♡ Избранное</button>
 <div class="setting"><label><input id="gif" type="checkbox" checked aria-describedby="gifHelp"> GIF</label><small id="gifHelp">Добавляет анимированные изображения, если найдены подходящие.</small></div>
-<div class="setting"><label><input id="safe" type="checkbox" checked aria-describedby="safeHelp"> Бережный режим</label><small id="safeHelp">Скрывает кадры с тревожными словами в подписях. Проверка изображений ограничена.</small></div>
 <div class="setting"><label><input id="auto" type="checkbox" checked aria-describedby="autoHelp"> Автоподгрузка</label><small id="autoHelp">Загружает новую партию при прокрутке вниз. Можно выключить.</small></div>
 </div></details></div>
 <dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
@@ -61,12 +60,12 @@ $('auto').onchange=()=>write('animal-gallery-auto:'+location.pathname,$('auto').
 const sitePath=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
 const favoritesKey=location.protocol==='file:'?'animal-gallery-saved':'animal-gallery-saved-v3:'+sitePath;
 function acceptable(x){return groups.includes(x.group)&&!arthropod.test([x.name,x.description].join(' '))}
-let recent=read('animal-gallery-recent-v2'), saved=read(favoritesKey).filter(acceptable);
+let recent=read('animal-gallery-recent-v2'), saved=read(favoritesKey).filter(allowed);
 let cards=[], current=null, showingFav=false, running=false, generation=0, prepared=null, warmTimer=0;
 async function json(url){
  let r=await fetch(url,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()
 }
-function allowed(x){return acceptable(x)&&(!$('safe').checked||!blocked.test([x.name,x.description,x.credit].join(' ')))}
+function allowed(x){return acceptable(x)&&!blocked.test([x.name,x.description,x.credit].join(' '))}
 function selection(){
  let lists=groups.map(group=>shuffle(catalog[group].split('|').map(title=>({title,group}))));
  let fresh=[],older=[];
@@ -177,7 +176,7 @@ $('viewer').addEventListener('close',()=>$('large').removeAttribute('src'));
 let backdropDown=false;
 $('viewer').addEventListener('pointerdown',e=>{backdropDown=e.target===$('viewer')});
 $('viewer').addEventListener('click',e=>{if(backdropDown&&e.target===$('viewer'))$('viewer').close();backdropDown=false});
-$('gif').onchange=$('safe').onchange=()=>{
+$('gif').onchange=()=>{
  prepared=null;cards=cards.filter(x=>allowed(x)&&($('gif').checked||!x.gif));
  if(!showingFav)render(cards);if(!running)scheduleWarm()
 };
