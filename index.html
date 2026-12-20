@@ -7,10 +7,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#30352f;font:14px system-ui,"Segoe UI",sans-serif}
 button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
-#gallery{padding:6px;width:100%;margin:auto}
-.photo-row{display:flex;gap:6px;margin-bottom:6px;align-items:flex-start}
-.tile{position:relative;flex:none;min-width:0;border-radius:4px;overflow:hidden;background:#e4e5df;cursor:zoom-in}
-.tile img{display:block;width:100%;height:100%;object-fit:contain;opacity:0}.tile.ready img{opacity:1}
+#gallery{padding:6px;width:100%;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;overflow-anchor:auto}
+.tile{position:relative;flex-grow:var(--ratio,1.333);flex-shrink:0;flex-basis:calc(var(--ratio,1.333)*260px);max-width:min(100%,calc(var(--ratio,1.333)*420px));aspect-ratio:var(--ratio,1.333);min-width:0;border-radius:4px;overflow:hidden;background:#e4e5df;cursor:zoom-in}
+.tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}.tile.ready img{opacity:1}
+@media(min-width:4000px){.tile{max-width:100%}}
 .foot{text-align:center;padding:20px 10px 36px;color:#646861}.foot button,.tools button,.tools select{border:1px solid #cccfc6;background:#fff;border-radius:7px;padding:8px 12px}
 .tools{position:fixed;right:12px;bottom:12px;z-index:3;display:flex;align-items:end;gap:5px}
 .tools>button,.tools summary{background:#fff;border:1px solid #cdd0c7;border-radius:9px;box-shadow:0 2px 8px #0001;padding:8px 11px;list-style:none}
@@ -170,7 +170,6 @@ async function resolveOriginal(x){
  }
  return x.img||x.thumb
 }
-let layoutFrame=0;
 const sampleCanvas=document.createElement('canvas');
 sampleCanvas.width=48;sampleCanvas.height=36;
 const sampleContext=sampleCanvas.getContext?.('2d',{willReadFrequently:true});
@@ -195,57 +194,26 @@ function isSpectrogram(img){
   return saturated/n>.65&&purple/n>.18&&warm/n>.08&&darkEdge/edge>.28
  }catch{sampleCanvas.width=48;return false}
 }
-function queueLayout(){
- if(layoutFrame)return;
- layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;layoutGallery()})
-}
-function layoutGallery(){
- let tiles=[...gallery.querySelectorAll('.tile')], width=gallery.clientWidth-12, gap=6;
- if(!tiles.length||width<=0)return;
- let fragment=document.createDocumentFragment();
- let zoom=Math.min(5,Math.max(1,1/(window.devicePixelRatio||1)));
- let target=Math.min(width,280*zoom);
- for(let start=0;start<tiles.length;start+=16){
-  let batch=tiles.slice(start,start+16), total=batch.reduce((s,e)=>s+e._ratio,0);
-  let rows=Math.min(batch.length,Math.max(1,Math.round((total*target+gap*(batch.length-1))/width)));
-  let pos=0;
-  for(let remaining=rows;remaining>0;remaining--){
-   let row=[], sum=0, goal=total/remaining;
-   while(pos<batch.length-(remaining-1)){
-    let el=batch[pos], next=sum+el._ratio;
-    if(row.length&&remaining>1&&Math.abs(sum-goal)<Math.abs(next-goal))break;
-    row.push(el);sum=next;pos++;
-    if(remaining>1&&sum>=goal)break
-   }
-   let height=(width-gap*(row.length-1))/sum;
-   let line=document.createElement('div');line.className='photo-row';
-   for(let el of row){
-    el.style.width=(height*el._ratio)+'px';el.style.height=height+'px';line.append(el)
-   }
-   fragment.append(line);total-=sum
-  }
- }
- gallery.replaceChildren(fragment)
-}
 function tile(x){
  let el=document.createElement('article');el.className='tile';el.tabIndex=0;el.setAttribute('aria-label',x.name);
- el._ratio=x.width>0&&x.height>0?x.width/x.height:4/3;el._scale=.85+Math.random()*.3;
+ el._ratio=x.width>0&&x.height>0?x.width/x.height:4/3;
+ el.style.setProperty('--ratio',String(el._ratio));
  let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=cards.length<=8?'eager':'lazy';
  img.crossOrigin='anonymous';
  img.onload=()=>{
-  if(isSpectrogram(img)){el.remove();cards=cards.filter(c=>c.id!==x.id);queueLayout();return}
+  if(isSpectrogram(img)){el.remove();cards=cards.filter(c=>c.id!==x.id);return}
   el.classList.add('ready');
   if(img.naturalWidth&&img.naturalHeight){
    let ratio=img.naturalWidth/img.naturalHeight;
-   if(Math.abs(ratio-el._ratio)>.02){el._ratio=ratio;queueLayout()}
+   if(Math.abs(ratio-el._ratio)>.02){el._ratio=ratio;el.style.setProperty('--ratio',String(ratio))}
   }
  };
  img.onerror=()=>{
   if(img.hasAttribute('crossorigin')){img.removeAttribute('crossorigin');img.src=x.thumb||x.img;return}
-  el.remove();queueLayout()
+  el.remove()
  };
  el.append(img);el.onclick=()=>openPhoto(x);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(x)}};
- gallery.append(el);img.src=x.thumb||x.img;queueLayout()
+ gallery.append(el);img.src=x.thumb||x.img
 }
 function openPhoto(x){current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=[x.credit,x.license].filter(Boolean).join(' · ');$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
 function render(list){gallery.replaceChildren();list.forEach(tile)}
@@ -286,10 +254,6 @@ $('gif').onchange=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(warmTimer);else scheduleWarm()});
 window.addEventListener('scroll',()=>{if($('auto').checked&&!showingFav&&!running&&innerHeight+scrollY>document.documentElement.scrollHeight-500)load(false)},{passive:true});
-let lastGalleryWidth=0;
-new ResizeObserver(()=>{
- if(gallery.clientWidth!==lastGalleryWidth){lastGalleryWidth=gallery.clientWidth;queueLayout()}
-}).observe(gallery);
 load(true);
 </script>
 </body>
