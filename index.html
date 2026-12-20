@@ -39,6 +39,8 @@ const catalog={
  Aves:'Shoebill|King penguin|European robin|Atlantic puffin|Secretarybird|Rainbow lorikeet|Barn owl|Greater flamingo|Common kingfisher|Blue jay|Golden pheasant|Keel-billed toucan|Bald eagle|Mandarin duck|Kakapo|Hoatzin|Kookaburra|Ostrich|Emu|Sandhill crane|Roseate spoonbill|California condor|Lilac-breasted roller|Superb lyrebird|Great hornbill|Snowy owl|Grey crowned crane|Green woodpecker|European bee-eater|African grey parrot|Wandering albatross|Kiwi (bird)|Magnificent frigatebird|Common loon|Victoria crowned pigeon|Peregrine falcon|Mute swan|Resplendent quetzal|Ruby-throated hummingbird|Hoopoe|Great blue heron',
 };
 const groups=['Mammalia','Aves'];
+const mammalOrders=[41573,43367,43698,40268,152870,43327,53537,67639,533971,43233,42711,43094,152871];
+const birdOrders=[19350,18874,7251,67570,6888];
 const blocked=/\b(dead|death|died|carcass\w*|corpse\w*|roadkill|killed|decompos\w*|skulls?|skeleton\w*|dried|blood\w*|injur\w*|dissect\w*|necrops\w*|autopsy|anatomy|anatomical|mutilat\w*|wound\w*|bleed\w*|gore|gruesome|surg\w*|amputat\w*|predation|feeding|hunt\w*|prey|eviscerat\w*|entrails|viscera|taxiderm\w*|specimen\w*|preserved|formalin|stomach contents|parasite\w*|infest\w*|nude|sexual\w*|porn\w*)\b|мертв|мёртв|труп|кров|скелет|разлож|вскрыт|расчлен|ранен|падал|препарат|паразит|порн/i;
 const arthropod=/\b(arthropod\w*|arthropoda|insect\w*|arachnid\w*|arachnida|araneae|amblypygi|scorpiones|opiliones|acari|acarina|solifugae|uropygI|crustacea\w*|myriapoda|chilopoda|diplopoda|spider\w*|scorpion\w*|tarantula\w*|whip spider|harvestm[ae]n|vinegaroon\w*|ticks?|mites?|butterfl\w*|moths?|beetles?|mosquito\w*|wasps?|dragonfl\w*|caterpillar\w*|centipede\w*|millipede\w*|crabs?|lobsters?|shrimps?|prawns?|crayfish|krill|barnacles?|copepods?|isopods?|amphipods?|ostracods?|fleas?|aphids?|ants?|honeybees?|bees?|cockroach\w*|mantis|silverfish|woodlice|horseshoe crab)\b/i;
 const excludedTaxa=new Set([47114,85553]);
@@ -58,14 +60,16 @@ const favoritesKey=location.protocol==='file:'?'animal-gallery-saved':'animal-ga
 function acceptable(x){return groups.includes(x.group)&&!arthropod.test([x.name,x.description].join(' '))&&!excludedName.test([x.name,x.description].join(' '))&&!excludedTaxa.has(x.taxonId)&&!(x.ancestorIds||[]).some(id=>excludedTaxa.has(id))}
 let recent=read('animal-gallery-recent-v2'), saved=read(favoritesKey).filter(allowed);
 let seenPhotos=read('animal-gallery-photo-ids-v1');
+let recentTaxa=read('animal-gallery-taxa-v1');
+let seenObservations=read('animal-gallery-observations-v1');
 let cards=[], current=null, showingFav=false, running=false, generation=0, prepared=null, warmTimer=0;
 async function json(url){
  let r=await fetch(url,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()
 }
 function allowed(x){return acceptable(x)&&!spectral.test([x.name,x.description,x.credit,x.filename].join(' '))&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
-async function observations(group){
+async function observations(group,orderId){
  let q=new URLSearchParams({
-  iconic_taxa:group,order_by:'random',per_page:'8',page:String(1+Math.floor(Math.random()*100)),
+  taxon_id:String(orderId),year:String(2010+Math.floor(Math.random()*(new Date().getFullYear()-2009))),order_by:'observed_on',order:Math.random()<.5?'asc':'desc',per_page:'8',page:String(1+Math.floor(Math.random()*12)),
   photos:'true',photo_license:'cc0,cc-by,cc-by-sa',term_id:'22',term_value_id:'24',locale:'en'
  });
  let d=await json('https://api.inaturalist.org/v1/observations?'+q);
@@ -85,23 +89,24 @@ async function observations(group){
    if(!p.id||!p.url||!['cc0','cc-by','cc-by-sa'].includes(p.license_code))continue;
    if(spectral.test([p.original_filename,p.file_name,p.filename,p.attribution].join(' ')))continue;
    let url=originalUrl(p.url), x={
-    id:'photo'+p.id,group,taxonId:t.id,ancestorIds:t.ancestor_ids||[],name:t.preferred_common_name||t.name,description:t.name,
+    id:'photo'+p.id,observationId:o.id,group,taxonId:t.id,ancestorIds:t.ancestor_ids||[],name:t.preferred_common_name||t.name,description:t.name,
     img:url,thumb:originalUrl(p.url).replace('/original.','/medium.'),width:p.original_dimensions?.width,height:p.original_dimensions?.height,full:true,link:'https://www.inaturalist.org/observations/'+o.id,
     credit:p.attribution||'iNaturalist',license:p.license_code
    };
-   if(allowed(x))out.push(x)
+   if(allowed(x)){out.push(x);break}
   }
  }
  return shuffle(out)
 }
 async function photoBatch(){
  async function round(){
-  let lists=await Promise.all(['Mammalia','Mammalia','Mammalia','Aves'].map(g=>observations(g).catch(()=>[]))), out=[];
+  let choices=[...shuffle([...mammalOrders]).slice(0,3).map(id=>['Mammalia',id]),['Aves',pick(birdOrders)]];
+  let lists=await Promise.all(choices.map(([g,id])=>observations(g,id).catch(()=>[]))), out=[];
   for(let i=0;i<100;i++)for(let list of lists)if(list[i])out.push(list[i]);
   return out
  }
  let out=await round(), known=new Set(seenPhotos);
- if(new Set(out.filter(x=>!known.has(x.id)).map(x=>x.id)).size<16)out.push(...await round());
+ if(new Set(out.filter(x=>!known.has(x.id)&&!recentTaxa.includes(x.taxonId)).map(x=>x.taxonId)).size<16)out.push(...await round());
  return [...new Map(out.map(x=>[x.id,x])).values()]
 }
 async function animation(){
@@ -129,19 +134,25 @@ function scheduleWarm(){
  warmTimer=setTimeout(()=>{if(!document.hidden&&!prepared&&!running&&!showingFav)prepared=prepare()},3000)
 }
 function add(list,limit){
- let used=new Set([...seenPhotos,...cards.map(x=>x.id)]), counts=new Map(), chosen=[], birds=0;
- for(let x of list){
+ let used=new Set([...seenPhotos,...cards.map(x=>x.id)]), observationsUsed=new Set(seenObservations);
+ let counts=new Map(), chosen=[], birds=0, recentSet=new Set(recentTaxa);
+ let candidates=[...list].sort((a,b)=>Number(recentSet.has(a.taxonId))-Number(recentSet.has(b.taxonId)));
+ for(let maxPerTaxon of [1,2])for(let x of candidates){
   if(chosen.length>=limit)break;
-  if(!allowed(x)||used.has(x.id))continue;
+  if(!allowed(x)||used.has(x.id)||(x.observationId&&observationsUsed.has(x.observationId)))continue;
   if(x.group==='Aves'&&birds>=Math.max(1,Math.floor(limit/4)))continue;
-  if(x.taxonId&&(counts.get(x.taxonId)||0)>=2)continue;
-  used.add(x.id);if(x.group==='Aves')birds++;if(x.taxonId)counts.set(x.taxonId,(counts.get(x.taxonId)||0)+1);
+  if(x.taxonId&&(counts.get(x.taxonId)||0)>=maxPerTaxon)continue;
+  used.add(x.id);if(x.observationId)observationsUsed.add(x.observationId);
+  if(x.group==='Aves')birds++;if(x.taxonId)counts.set(x.taxonId,(counts.get(x.taxonId)||0)+1);
   chosen.push(x)
  }
  chosen.forEach(x=>{cards.push(x);tile(x)});
  if(chosen.length){
   seenPhotos=[...new Set([...chosen.map(x=>x.id),...seenPhotos])].slice(0,10000);
   write('animal-gallery-photo-ids-v1',seenPhotos);
+  seenObservations=[...new Set([...chosen.map(x=>x.observationId).filter(Boolean),...seenObservations])].slice(0,10000);
+  recentTaxa=[...new Set([...chosen.map(x=>x.taxonId).filter(Boolean),...recentTaxa])].slice(0,350);
+  write('animal-gallery-observations-v1',seenObservations);write('animal-gallery-taxa-v1',recentTaxa);
   recent=[...new Set([...chosen.flatMap(x=>[x.id,key(x.name),key(x.description)]),...recent])].slice(0,900);
   write('animal-gallery-recent-v2',recent)
  }
@@ -191,24 +202,30 @@ function queueLayout(){
 function layoutGallery(){
  let tiles=[...gallery.querySelectorAll('.tile')], width=gallery.clientWidth-12, gap=6;
  if(!tiles.length||width<=0)return;
- let fragment=document.createDocumentFragment(), row=[], sum=0;
- function flush(last=false){
-  if(!row.length)return;
-  let target=Math.min(280,width)*row[0]._scale;
-  let fitted=(width-gap*(row.length-1))/sum;
-  let height=last?Math.min(target,fitted):fitted;
-  let line=document.createElement('div');line.className='photo-row';
-  for(let el of row){
-   el.style.width=(height*el._ratio)+'px';el.style.height=height+'px';line.append(el)
+ let fragment=document.createDocumentFragment();
+ let zoom=Math.min(5,Math.max(1,1/(window.devicePixelRatio||1)));
+ let target=Math.min(width,280*zoom);
+ for(let start=0;start<tiles.length;start+=16){
+  let batch=tiles.slice(start,start+16), total=batch.reduce((s,e)=>s+e._ratio,0);
+  let rows=Math.min(batch.length,Math.max(1,Math.round((total*target+gap*(batch.length-1))/width)));
+  let pos=0;
+  for(let remaining=rows;remaining>0;remaining--){
+   let row=[], sum=0, goal=total/remaining;
+   while(pos<batch.length-(remaining-1)){
+    let el=batch[pos], next=sum+el._ratio;
+    if(row.length&&remaining>1&&Math.abs(sum-goal)<Math.abs(next-goal))break;
+    row.push(el);sum=next;pos++;
+    if(remaining>1&&sum>=goal)break
+   }
+   let height=(width-gap*(row.length-1))/sum;
+   let line=document.createElement('div');line.className='photo-row';
+   for(let el of row){
+    el.style.width=(height*el._ratio)+'px';el.style.height=height+'px';line.append(el)
+   }
+   fragment.append(line);total-=sum
   }
-  fragment.append(line);row=[];sum=0
  }
- for(let el of tiles){
-  row.push(el);sum+=el._ratio;
-  let target=Math.min(280,width)*row[0]._scale;
-  if(sum*target+gap*(row.length-1)>=width)flush()
- }
- flush(true);gallery.replaceChildren(fragment)
+ gallery.replaceChildren(fragment)
 }
 function tile(x){
  let el=document.createElement('article');el.className='tile';el.tabIndex=0;el.setAttribute('aria-label',x.name);
