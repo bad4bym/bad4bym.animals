@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#30352f;font:14px system-ui,"Segoe UI",sans-serif}
 button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
 #gallery{padding:6px;width:100%;margin:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;overflow-anchor:auto}
-.tile{position:relative;flex-grow:var(--ratio,1.333);flex-shrink:0;flex-basis:calc(var(--ratio,1.333)*260px);max-width:min(100%,calc(var(--ratio,1.333)*420px));aspect-ratio:var(--ratio,1.333);min-width:0;border-radius:4px;overflow:hidden;background:#e4e5df;cursor:zoom-in}
+.tile{position:relative;flex-grow:var(--ratio,1.333);flex-shrink:0;flex-basis:calc(var(--ratio,1.333)*260px);max-width:min(100%,calc(var(--ratio,1.333)*420px));aspect-ratio:var(--ratio,1.333);min-width:0;border-radius:0;overflow:hidden;background:#e4e5df;cursor:zoom-in}
 .tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}.tile.ready img{opacity:1}
 @media(min-width:4000px){.tile{max-width:100%}}
 .foot{text-align:center;padding:20px 10px 36px;color:#646861}.foot button,.tools button,.tools select{border:1px solid #cccfc6;background:#fff;border-radius:7px;padding:8px 12px}
@@ -18,6 +18,10 @@ button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
 .menu label{display:flex;align-items:center;gap:7px;font-weight:600}.menu button{text-align:left}.tools button:disabled{opacity:.55;cursor:wait}
 .menu{width:175px;max-height:75vh;overflow:auto}
 dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;background:#fff;color:#30352f}dialog::backdrop{background:#000a}dialog img{display:block;max-width:90vw;max-height:74vh;object-fit:contain}dialog .row{display:flex;gap:12px;align-items:center;padding-top:9px;flex-wrap:wrap}dialog a{color:#315c45}dialog button{border:1px solid #ccc;background:white;border-radius:6px;padding:6px 10px}
+#photoMenu{position:fixed;z-index:10;background:white;border:1px solid #cdd0c7;padding:5px;box-shadow:0 4px 16px #0003}
+#photoMenu button,#photoMenu a{display:block;width:100%;padding:8px 12px;text-align:left;color:#30352f;background:white;border:0;text-decoration:none;font:inherit;cursor:pointer}
+#photoMenu button:hover,#photoMenu a:hover{background:#eee}
+#notice{position:fixed;bottom:12px;left:12px;z-index:11;background:#294c3d;color:white;padding:9px 13px}
 </style>
 </head>
 <body>
@@ -31,7 +35,9 @@ dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;b
 <div class="setting"><label><input id="gif" type="checkbox"> GIF</label></div>
 <div class="setting"><label><input id="auto" type="checkbox" checked> Автоподгрузка</label></div>
 </div></details></div>
-<dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
+<dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="copyLarge">Скопировать оригинал</button><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
+<div id="photoMenu" hidden><button id="copyOriginal">Скопировать оригинал</button><a id="openOriginal" target="_blank" rel="noopener">Открыть оригинал ↗</a></div>
+<div id="notice" role="status" hidden></div>
 <script>
 const $=id=>document.getElementById(id), gallery=$('gallery');
 const catalog={
@@ -64,12 +70,12 @@ let seenPhotos=read('animal-gallery-photo-ids-v1');
 let recentTaxa=read('animal-gallery-taxa-v1');
 let seenObservations=read('animal-gallery-observations-v1');
 let cards=[], current=null, showingFav=false, running=false, generation=0, prepared=null, warmTimer=0;
-let fillTimer=0, fillAttempts=0;
+let fillTimer=0, fillAttempts=0, draining=0;
 function scheduleFill(){
  if(fillTimer)return;
  fillTimer=setTimeout(()=>{
   fillTimer=0;
-  if(!$('auto').checked||showingFav||running||document.hidden||fillAttempts>=3||!cards.length)return;
+  if(!$('auto').checked||showingFav||running||draining||document.hidden||fillAttempts>=3||!cards.length)return;
   if(document.documentElement.scrollHeight<=window.innerHeight+2){
    fillAttempts++;load(false)
   }
@@ -96,12 +102,21 @@ function visualDetector(){
  if(!detectorPromise)detectorPromise=(async()=>{
   $('qualityStatus').textContent='Загрузка фильтра качества…';
   try{
-   fetch(assetUrl('model.json'),{cache:'force-cache'}).then(r=>r.arrayBuffer()).catch(()=>{});
-   fetch(assetUrl('weights.bin'),{cache:'force-cache'}).then(r=>r.arrayBuffer()).catch(()=>{});
+   let assets=Promise.all(['model.json','weights.bin'].map(async name=>{
+    let r=await fetch(assetUrl(name),{cache:'force-cache',signal:AbortSignal.timeout(25000)});
+    if(!r.ok)throw Error('model asset');return name.endsWith('.json')?r.json():r.arrayBuffer()
+   }));
+   assets.catch(()=>{});
    await loadScript(assetUrl('tf.min.js'));
    await loadScript(assetUrl('coco-ssd.min.js'));
+   let [graph,weights]=await assets;
+   let handler={load:async()=>({
+    modelTopology:graph.modelTopology,weightSpecs:graph.weightsManifest.flatMap(m=>m.weights),
+    weightData:weights,format:graph.format,generatedBy:graph.generatedBy,
+    convertedBy:graph.convertedBy,signature:graph.signature
+   })};
    let model=await Promise.race([
-    cocoSsd.load({modelUrl:assetUrl('model.json')}),
+    cocoSsd.load({modelUrl:handler}),
     new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),30000))
    ]);
    $('qualityStatus').textContent='';return model
@@ -225,16 +240,23 @@ async function fillLivePool(){
    chooseSpecies(featuredBirds.filter(id=>!birds.includes(id)),4))
  }
 }
-async function photoBatch(){
- if(photoPool.length<8&&!fillTask){
+async function photoBatch(limit=16,start=true,token){
+ let minimum=Math.min(4,limit);
+ if(photoPool.length<minimum&&!fillTask&&start){
   fillTask=fillLivePool().catch(()=>[]).finally(()=>{fillTask=null;wakePhotoWaiters()})
  }
- while(photoPool.length<8&&fillTask)await new Promise(resolve=>photoWaiters.push(resolve));
+ while(fillTask&&(photoPool.length<minimum||photoPool.filter(x=>x.group==='Mammalia').length<Math.min(3,minimum-1))){
+  if(token!==undefined&&token!==generation)return [];
+  await new Promise(resolve=>photoWaiters.push(resolve))
+ }
+ if(token!==undefined&&token!==generation)return [];
  let pool=shuffle(photoPool.filter(x=>!seenPhotos.includes(x.id)&&!seenObservations.includes(x.observationId)));
  pool.sort((a,b)=>Number(recentTaxa.slice(0,24).includes(a.taxonId))-Number(recentTaxa.slice(0,24).includes(b.taxonId)));
- let mammals=pool.filter(x=>x.group==='Mammalia').slice(0,12),birds=pool.filter(x=>x.group==='Aves').slice(0,4);
+ let birdLimit=Math.floor(limit/4), mammalLimit=limit-birdLimit;
+ let mammals=pool.filter(x=>x.group==='Mammalia').slice(0,mammalLimit),birds=pool.filter(x=>x.group==='Aves').slice(0,birdLimit);
  let selected=[];
- for(let i=0;i<12;i++){if(mammals[i])selected.push(mammals[i]);if(i%3===2&&birds[Math.floor(i/3)])selected.push(birds[Math.floor(i/3)])}
+ for(let i=0;i<mammalLimit;i++){if(mammals[i])selected.push(mammals[i]);if(i%3===2&&birds[Math.floor(i/3)])selected.push(birds[Math.floor(i/3)])}
+ selected.push(...birds.filter(x=>!selected.includes(x)));
  let used=new Set(selected.map(x=>x.id));
  photoPool=photoPool.filter(x=>!used.has(x.id)&&!seenPhotos.includes(x.id));
  return selected
@@ -258,12 +280,7 @@ async function animation(){
  return []
 }
 function prepare(){
- return {main:photoBatch().catch(()=>[]),extra:animation().catch(()=>[])}
-}
-function scheduleWarm(){
- clearTimeout(warmTimer);
- if(document.hidden||showingFav||!scrollY||document.documentElement.scrollHeight-innerHeight-scrollY>1200)return;
- warmTimer=setTimeout(()=>{if(!document.hidden&&!prepared&&!running&&!showingFav)prepared=prepare()},3000)
+ return {main:photoBatch(4).catch(()=>[]),extra:animation().catch(()=>[])}
 }
 function add(list,limit){
  let used=new Set([...seenPhotos,...cards.map(x=>x.id)]), observationsUsed=new Set(seenObservations);
@@ -330,15 +347,15 @@ function tile(x){
  let el=document.createElement('article');el.className='tile';el.tabIndex=0;el.setAttribute('aria-label',x.name);
  el._ratio=x.width>0&&x.height>0?x.width/x.height:4/3;
  el.style.setProperty('--ratio',String(el._ratio));
- if(x.thumb&&x.thumb!==x.img){
-  el.style.backgroundImage='url('+JSON.stringify(x.thumb)+')';
-  el.style.backgroundSize='contain';el.style.backgroundRepeat='no-repeat';el.style.backgroundPosition='center'
- }
  let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=cards.length<=2?'eager':'lazy';
  img.crossOrigin='anonymous';
+ if(x.thumb&&x.thumb!==x.img&&/\/medium\./.test(x.thumb)){
+  let fraction=Math.min(1,el._ratio),mw=Math.round(500*fraction),lw=Math.round(1024*fraction);
+  img.srcset=x.thumb+' '+mw+'w, '+x.thumb.replace('/medium.','/large.')+' '+lw+'w';
+  img.sizes='(max-width: 600px) 90vw, 360px'
+ }
  img.onload=()=>{
   if(isSpectrogram(img)){el.remove();cards=cards.filter(c=>c.id!==x.id);scheduleFill();return}
-  el.style.backgroundImage='none';
   el.classList.add('ready');
   if(img.naturalWidth&&img.naturalHeight){
    let ratio=img.naturalWidth/img.naturalHeight;
@@ -347,26 +364,83 @@ function tile(x){
   scheduleFill()
  };
  img.onerror=()=>{
-  if(img.hasAttribute('crossorigin')){img.removeAttribute('crossorigin');img.src=x.img||x.thumb;return}
+  if(img.hasAttribute('crossorigin')){img.removeAttribute('crossorigin');img.removeAttribute('srcset');img.src=x.thumb||x.img;return}
   el.remove();scheduleFill()
  };
  el.append(img);el.onclick=()=>openPhoto(x);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(x)}};
- gallery.append(el);img.src=x.img||x.thumb
+ el.oncontextmenu=e=>{e.preventDefault();showPhotoMenu(x,e.clientX,e.clientY)};
+ gallery.append(el);img.src=x.thumb||x.img
 }
-function openPhoto(x){current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=[x.credit,x.license].filter(Boolean).join(' · ');$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
+let menuPhoto=null, noticeTimer=0;
+function notice(message){
+ $('notice').textContent=message;$('notice').hidden=false;
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,3500)
+}
+function closePhotoMenu(){$('photoMenu').hidden=true;menuPhoto=null}
+function showPhotoMenu(x,px,py){
+ menuPhoto=x;let menu=$('photoMenu');menu.hidden=false;$('openOriginal').href=x.img||x.thumb;
+ let r=menu.getBoundingClientRect();
+ menu.style.left=Math.max(0,Math.min(px,innerWidth-r.width))+'px';
+ menu.style.top=Math.max(0,Math.min(py,innerHeight-r.height))+'px'
+}
+async function originalPng(x){
+ let url=await resolveOriginal(x),r=await fetch(url,{signal:AbortSignal.timeout(30000)});
+ if(!r.ok)throw Error('image');let blob=await r.blob();
+ if(blob.type==='image/png')return blob;
+ let bitmap=await createImageBitmap(blob),canvas=document.createElement('canvas');
+ canvas.width=bitmap.width;canvas.height=bitmap.height;
+ canvas.getContext('2d').drawImage(bitmap,0,0);bitmap.close();
+ return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('png')),'image/png'))
+}
+async function copyOriginal(x){
+ if(!x)return;
+ if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){
+  notice('Копирование недоступно. Открой оригинал через меню.');return
+ }
+ try{
+  let png=originalPng(x);png.catch(()=>{});
+  await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+  if($('viewer').open){
+   $('copyLarge').textContent='Скопировано';
+   setTimeout(()=>$('copyLarge').textContent='Скопировать оригинал',2500)
+  }else notice('Оригинал скопирован')
+ }catch{
+  if($('viewer').open){
+   $('copyLarge').textContent='Не удалось скопировать';
+   setTimeout(()=>$('copyLarge').textContent='Скопировать оригинал',2500)
+  }else notice('Не удалось скопировать. Открой оригинал через меню.')
+ }
+}
+$('copyOriginal').onclick=()=>{let x=menuPhoto;closePhotoMenu();copyOriginal(x)};
+$('copyLarge').onclick=()=>copyOriginal(current);
+document.addEventListener('pointerdown',e=>{if(!$('photoMenu').contains(e.target))closePhotoMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhotoMenu()});
+window.addEventListener('scroll',closePhotoMenu,{passive:true});
+function openPhoto(x){closePhotoMenu();current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=[x.credit,x.license].filter(Boolean).join(' · ');$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
 function render(list){gallery.replaceChildren();list.forEach(tile)}
+async function completeBatch(token,remaining){
+ try{
+  while(remaining>0&&token===generation&&!showingFav){
+   let list=await photoBatch(remaining,false,token);
+   if(token!==generation||showingFav)break;
+   let count=add(list,remaining);if(!count)break;remaining-=count
+  }
+ }finally{
+  if(draining===token){draining=0;scheduleFill()}
+ }
+}
 async function load(reset){
  if(running)return;
  reset=reset||showingFav;
  running=true;showingFav=false;$('fav').textContent='♡ Избранное';$('settings').open=false;
- let token=++generation, batch=prepared||prepare();prepared=null;clearTimeout(warmTimer);
+ let token=++generation;draining=0;wakePhotoWaiters();
+ let batch=prepare();
  $('status').textContent='Загрузка…';$('new').disabled=$('more').disabled=true;
  let main=await batch.main;
  if(reset&&main.length){cards=[];gallery.replaceChildren();window.scrollTo(0,0)}
  let n=add(main,16);
  if(n){
-  $('status').textContent='';running=false;$('new').disabled=$('more').disabled=false;
-  scheduleWarm();scheduleFill();
+  draining=token;$('status').textContent='';running=false;$('new').disabled=$('more').disabled=false;
  }
  let extra=await batch.extra;
  if(token!==generation)return;
@@ -375,11 +449,13 @@ async function load(reset){
  n+=add(gifs,Math.min(1,Math.max(0,16-n)));
  n+=add(photos,Math.max(0,16-n));
  $('status').textContent=n?'':'Нет подходящих фото. Попробуйте ещё раз.';
- if(running){running=false;$('new').disabled=$('more').disabled=false;scheduleWarm();if(n)scheduleFill()}
+ if(running){running=false;$('new').disabled=$('more').disabled=false}
+ if(n&&n<16){draining=token;completeBatch(token,16-n).catch(()=>{})}
+ else if(draining===token){draining=0;scheduleFill()}
 }
 $('new').onclick=()=>{fillAttempts=0;load(true)};$('more').onclick=()=>{fillAttempts=0;load(false)};
 $('shuffle').onclick=()=>{if(running)return;if(showingFav)render(shuffle([...saved]));else{shuffle(cards);render(cards)}$('settings').open=false};
-$('fav').onclick=()=>{if(running)return;++generation;showingFav=!showingFav;render(showingFav?saved:cards);$('fav').textContent=showingFav?'← Галерея':'♡ Избранное';$('settings').open=false;if(showingFav)clearTimeout(warmTimer);else scheduleWarm()};
+$('fav').onclick=()=>{if(running)return;++generation;draining=0;wakePhotoWaiters();showingFav=!showingFav;render(showingFav?saved:cards);$('fav').textContent=showingFav?'← Галерея':'♡ Избранное';$('settings').open=false;if(!showingFav)scheduleFill()};
 $('save').onclick=()=>{if(!current||!acceptable(current))return;let has=saved.some(x=>x.id===current.id);saved=has?saved.filter(x=>x.id!==current.id):[...saved,current];write(favoritesKey,saved);$('save').textContent=has?'♡':'♥';if(showingFav)render(saved)};
 $('close').onclick=()=>{$('viewer').close();$('large').removeAttribute('src')};
 $('viewer').addEventListener('close',()=>$('large').removeAttribute('src'));
@@ -387,15 +463,14 @@ let backdropDown=false;
 $('viewer').addEventListener('pointerdown',e=>{backdropDown=e.target===$('viewer')});
 $('viewer').addEventListener('click',e=>{if(backdropDown&&e.target===$('viewer'))$('viewer').close();backdropDown=false});
 $('gif').onchange=()=>{
- prepared=null;cards=cards.filter(x=>allowed(x)&&($('gif').checked||!x.gif));
- if(!showingFav)render(cards);if(!running)scheduleWarm()
+ cards=cards.filter(x=>allowed(x)&&($('gif').checked||!x.gif));
+ if(!showingFav)render(cards)
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(warmTimer);clearTimeout(fillTimer);fillTimer=0}else{scheduleWarm();scheduleFill()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(fillTimer);fillTimer=0}else scheduleFill()});
 window.addEventListener('resize',scheduleFill);
 window.addEventListener('scroll',()=>{
  if(scrollY>0)fillAttempts=0;
- if(!prepared&&!running&&!showingFav)scheduleWarm();
- if($('auto').checked&&!showingFav&&!running&&innerHeight+scrollY>document.documentElement.scrollHeight-500)load(false)
+ if($('auto').checked&&!showingFav&&!running&&!draining&&innerHeight+scrollY>document.documentElement.scrollHeight-500)load(false)
 },{passive:true});
 load(true);
 </script>
