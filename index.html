@@ -7,9 +7,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#30352f;font:14px system-ui,"Segoe UI",sans-serif}
 button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
-#gallery{columns:4;column-gap:8px;padding:8px;max-width:1800px;margin:auto}
-.tile{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:0 0 8px;border-radius:5px;overflow:hidden;background:#e4e5df;cursor:zoom-in}
-.tile img{display:block;width:100%;height:auto;object-fit:contain;opacity:0}.tile.ready img{opacity:1}
+#gallery{padding:6px;width:100%;margin:auto}
+.photo-row{display:flex;gap:6px;margin-bottom:6px;align-items:flex-start}
+.tile{position:relative;flex:none;min-width:0;border-radius:4px;overflow:hidden;background:#e4e5df;cursor:zoom-in}
+.tile img{display:block;width:100%;height:100%;object-fit:contain;opacity:0}.tile.ready img{opacity:1}
 .foot{text-align:center;padding:20px 10px 36px;color:#646861}.foot button,.tools button,.tools select{border:1px solid #cccfc6;background:#fff;border-radius:7px;padding:8px 12px}
 .tools{position:fixed;right:12px;bottom:12px;z-index:3;display:flex;align-items:end;gap:5px}
 .tools>button,.tools summary{background:#fff;border:1px solid #cdd0c7;border-radius:9px;box-shadow:0 2px 8px #0001;padding:8px 11px;list-style:none}
@@ -17,9 +18,6 @@ button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
 .menu label{display:flex;align-items:center;gap:7px;font-weight:600}.menu button{text-align:left}.tools button:disabled{opacity:.55;cursor:wait}
 .menu{width:175px;max-height:75vh;overflow:auto}
 dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;background:#fff;color:#30352f}dialog::backdrop{background:#000a}dialog img{display:block;max-width:90vw;max-height:74vh;object-fit:contain}dialog .row{display:flex;gap:12px;align-items:center;padding-top:9px;flex-wrap:wrap}dialog a{color:#315c45}dialog button{border:1px solid #ccc;background:white;border-radius:6px;padding:6px 10px}
-@media(max-width:1100px){#gallery{columns:3}}
-@media(max-width:750px){#gallery{columns:2;column-gap:5px;padding:5px}.tile{margin-bottom:5px}}
-@media(max-width:380px){#gallery{columns:1}}
 </style>
 </head>
 <body>
@@ -39,14 +37,14 @@ const $=id=>document.getElementById(id), gallery=$('gallery');
 const catalog={
  Mammalia:'Red panda|Fennec fox|Sea otter|Capybara|Quokka|Snow leopard|European hedgehog|Maned wolf|Okapi|Giant anteater|Platypus|Pygmy marmoset|African bush elephant|Red squirrel|Harbour seal|Ring-tailed lemur|Three-toed sloth|Cheetah|Koala|Wombat|Common raccoon|Meerkat|Arctic fox|Common bottlenose dolphin|Humpback whale|Aardvark|Tapir|Binturong|Pangolin|Dik-dik|Jerboa|Naked mole-rat|Echidna|Markhor|Dugong|Pika|Tasmanian devil|Saiga antelope|Serval|Dhole|Kinkajou|Wolverine|Narwhal|Beluga whale',
  Aves:'Shoebill|King penguin|European robin|Atlantic puffin|Secretarybird|Rainbow lorikeet|Barn owl|Greater flamingo|Common kingfisher|Blue jay|Golden pheasant|Keel-billed toucan|Bald eagle|Mandarin duck|Kakapo|Hoatzin|Kookaburra|Ostrich|Emu|Sandhill crane|Roseate spoonbill|California condor|Lilac-breasted roller|Superb lyrebird|Great hornbill|Snowy owl|Grey crowned crane|Green woodpecker|European bee-eater|African grey parrot|Wandering albatross|Kiwi (bird)|Magnificent frigatebird|Common loon|Victoria crowned pigeon|Peregrine falcon|Mute swan|Resplendent quetzal|Ruby-throated hummingbird|Hoopoe|Great blue heron',
- Reptilia:'Green sea turtle|Veiled chameleon|Marine iguana|Giant day gecko|Komodo dragon|Galápagos tortoise|Frilled lizard|Thorny devil|Gila monster|King cobra|Ball python|American alligator|Nile crocodile|Tuатara|Blue-tongued skink|Tokay gecko|Basilisk lizard|Leopard gecko|Panther chameleon|Eastern box turtle|Leatherback sea turtle|Corn snake|Green anaconda|Gaboon viper|Flying dragon|Red-footed tortoise|Bearded dragon|Eastern blue-tongued lizard',
- Amphibia:'Axolotl|Red-eyed tree frog|Fire salamander|Blue poison dart frog|Common toad|Glass frog|Japanese giant salamander|Surinam toad|Amazon milk frog|Golden poison frog|American bullfrog|Alpine newt|Great crested newt|Budgett’s frog|Tomato frog|Goliath frog|Olm|Purple frog|Spadefoot toad|Mimic poison frog',
- Actinopterygii:'Clownfish|Leafy seadragon|Mandarin fish|Ocean sunfish|Yellow boxfish|Siamese fighting fish|Lionfish|Great barracuda|Atlantic bluefin tuna|Sailfish|Discus (fish)|Moorish idol|Regal blue tang|Archerfish|Blue marlin|Electric eel|Alligator gar|Oceanic triggerfish|Guppy|Zebrafish|Napoleon fish|Stonefish|Flying fish|Oarfish|Sturgeon|Pufferfish|Ribbon eel|Seahorse|Angelfish',
- Mollusca:'Common octopus|Nautilus|Flamboyant cuttlefish|Blue-ringed octopus|Sea angel|Giant African snail|Leaf sheep|Giant squid|Vampire squid|Dumbo octopus|Coconut octopus|Giant Pacific octopus|Giant clam|Chambered nautilus|Spanish dancer (sea slug)|Blue dragon (sea slug)|Cone snail|Violet sea snail|Common cuttlefish|Ramshorn snail'
 };
-const groups=Object.keys(catalog);
+const groups=['Mammalia','Aves'];
 const blocked=/\b(dead|death|died|carcass\w*|corpse\w*|roadkill|killed|decompos\w*|skulls?|skeleton\w*|dried|blood\w*|injur\w*|dissect\w*|necrops\w*|autopsy|anatomy|anatomical|mutilat\w*|wound\w*|bleed\w*|gore|gruesome|surg\w*|amputat\w*|predation|feeding|hunt\w*|prey|eviscerat\w*|entrails|viscera|taxiderm\w*|specimen\w*|preserved|formalin|stomach contents|parasite\w*|infest\w*|nude|sexual\w*|porn\w*)\b|мертв|мёртв|труп|кров|скелет|разлож|вскрыт|расчлен|ранен|падал|препарат|паразит|порн/i;
 const arthropod=/\b(arthropod\w*|arthropoda|insect\w*|arachnid\w*|arachnida|araneae|amblypygi|scorpiones|opiliones|acari|acarina|solifugae|uropygI|crustacea\w*|myriapoda|chilopoda|diplopoda|spider\w*|scorpion\w*|tarantula\w*|whip spider|harvestm[ae]n|vinegaroon\w*|ticks?|mites?|butterfl\w*|moths?|beetles?|mosquito\w*|wasps?|dragonfl\w*|caterpillar\w*|centipede\w*|millipede\w*|crabs?|lobsters?|shrimps?|prawns?|crayfish|krill|barnacles?|copepods?|isopods?|amphipods?|ostracods?|fleas?|aphids?|ants?|honeybees?|bees?|cockroach\w*|mantis|silverfish|woodlice|horseshoe crab)\b/i;
+const excludedTaxa=new Set([47114,85553]);
+const spectral=/spectrogram\w*|sonogram\w*|spectrogramme\w*|sonograph\w*|waveform\w*|spectral (plot|analysis)|frequency (plot|spectrum)|спектрограмм|сонограмм|осциллограмм/i;
+const excludedName=/\b(snails?|slugs?|gastropod\w*|serpentes|snakes?|pythons?|cobras?|vipers?|anacondas?|boa constrictor|rattlesnakes?|mambas?|kraits?|constrictors?)\b|улит|слизн|зме/i;
+const traces=/\b(footprints?|trackways?|tracks?|scat|droppings?|feces|faeces|dung|burrows?|nests?|eggs?|eggshell\w*|shed skin|molt\w*|empty shells?|shell only|no animal|no organism|habitat only|paws? prints?)\b|следы|отпечат|пом[её]т|пустая раковина/i;
 const key=s=>String(s||'').toLowerCase().replace(/[_\s]+/g,' ').trim();
 function originalUrl(url){return String(url||'').replace(/\/(square|small|medium|large)\./,'/original.')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -57,43 +55,58 @@ try{$('auto').checked=localStorage.getItem('animal-gallery-auto:'+location.pathn
 $('auto').onchange=()=>write('animal-gallery-auto:'+location.pathname,$('auto').checked);
 const sitePath=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
 const favoritesKey=location.protocol==='file:'?'animal-gallery-saved':'animal-gallery-saved-v3:'+sitePath;
-function acceptable(x){return groups.includes(x.group)&&!arthropod.test([x.name,x.description].join(' '))}
+function acceptable(x){return groups.includes(x.group)&&!arthropod.test([x.name,x.description].join(' '))&&!excludedName.test([x.name,x.description].join(' '))&&!excludedTaxa.has(x.taxonId)&&!(x.ancestorIds||[]).some(id=>excludedTaxa.has(id))}
 let recent=read('animal-gallery-recent-v2'), saved=read(favoritesKey).filter(allowed);
+let seenPhotos=read('animal-gallery-photo-ids-v1');
 let cards=[], current=null, showingFav=false, running=false, generation=0, prepared=null, warmTimer=0;
 async function json(url){
  let r=await fetch(url,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()
 }
-function allowed(x){return acceptable(x)&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
-function selection(){
- let lists=groups.map(group=>shuffle(catalog[group].split('|').map(title=>({title,group}))));
- let fresh=[],older=[];
- for(let i=0;i<50;i++)for(let list of shuffle([...lists]))if(list[i]){
-  let x=list[i];(recent.includes(key(x.title))?older:fresh).push(x)
+function allowed(x){return acceptable(x)&&!spectral.test([x.name,x.description,x.credit,x.filename].join(' '))&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
+async function observations(group){
+ let q=new URLSearchParams({
+  iconic_taxa:group,order_by:'random',per_page:'8',page:String(1+Math.floor(Math.random()*100)),
+  photos:'true',photo_license:'cc0,cc-by,cc-by-sa',term_id:'22',term_value_id:'24',locale:'en'
+ });
+ let d=await json('https://api.inaturalist.org/v1/observations?'+q);
+ let out=[];
+ for(let o of shuffle(d.results||[])){
+  let t=o.taxon;
+  if(!t||t.iconic_taxon_name!==group||t.rank_level>10)continue;
+  if(excludedTaxa.has(t.id)||(t.ancestor_ids||[]).some(id=>excludedTaxa.has(id)))continue;
+  if((group==='Reptilia'||group==='Mollusca')&&!Array.isArray(t.ancestor_ids))continue;
+  let annotations=o.annotations||[];
+  if((o.sounds||[]).length||spectral.test([o.description,...(o.tags||[])].join(' ')))continue;
+  if(!annotations.some(a=>a.controlled_attribute_id===22&&a.controlled_value_id===24))continue;
+  if(traces.test([o.description,...(o.tags||[])].join(' ')))continue;
+  if(annotations.some(a=>a.controlled_attribute_id===17&&a.controlled_value_id===19))continue;
+  let photos=shuffle([...(o.photos||[])]);
+  for(let p of photos){
+   if(!p.id||!p.url||!['cc0','cc-by','cc-by-sa'].includes(p.license_code))continue;
+   if(spectral.test([p.original_filename,p.file_name,p.filename,p.attribution].join(' ')))continue;
+   let url=originalUrl(p.url), x={
+    id:'photo'+p.id,group,taxonId:t.id,ancestorIds:t.ancestor_ids||[],name:t.preferred_common_name||t.name,description:t.name,
+    img:url,thumb:originalUrl(p.url).replace('/original.','/medium.'),width:p.original_dimensions?.width,height:p.original_dimensions?.height,full:true,link:'https://www.inaturalist.org/observations/'+o.id,
+    credit:p.attribution||'iNaturalist',license:p.license_code
+   };
+   if(allowed(x))out.push(x)
+  }
  }
- return [...fresh,...older].slice(0,40)
+ return shuffle(out)
 }
-async function wiki(){
- let selected=selection(), lookup=new Map(selected.map(x=>[key(x.title),x]));
- let q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'pageimages|info',inprop:'url',piprop:'original|name',pilicense:'free',titles:selected.map(x=>x.title).join('|'),redirects:'1'});
- let d=await json('https://en.wikipedia.org/w/api.php?'+q);
- for(let n of [...(d.query?.normalized||[]),...(d.query?.redirects||[])]){let v=lookup.get(key(n.from));if(v)lookup.set(key(n.to),v)}
- return shuffle(Object.values(d.query?.pages||{})).filter(p=>p.original?.source&&lookup.has(key(p.title))).map(p=>({
-  id:'wiki'+p.pageid,group:lookup.get(key(p.title)).group,name:p.title,description:lookup.get(key(p.title)).title,
-  img:p.original.source,thumb:p.original.source,width:p.original.width,height:p.original.height,full:true,filename:p.pageimage||'',link:p.pageimage?'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(p.pageimage):p.fullurl||'https://en.wikipedia.org/?curid='+p.pageid,credit:'Wikipedia · автор и лицензия на странице файла'
- })).filter(allowed)
-}
-async function nature(group){
- let q=new URLSearchParams({iconic_taxa:group,rank:'species',locale:'en',per_page:'6',page:String(1+Math.floor(Math.random()*45)),order_by:'id'});
- let d=await json('https://api.inaturalist.org/v1/taxa?'+q);
- return (d.results||[]).filter(t=>t.iconic_taxon_name===group&&t.default_photo?.medium_url).map(t=>({
-  id:'inat'+t.id,group,name:t.preferred_common_name||t.name,description:t.name,
-  thumb:originalUrl(t.default_photo.medium_url),img:originalUrl(t.default_photo.medium_url),full:true,
-  link:'https://www.inaturalist.org/taxa/'+t.id,credit:t.default_photo.attribution||'iNaturalist'
- })).filter(allowed)
+async function photoBatch(){
+ async function round(){
+  let lists=await Promise.all(['Mammalia','Mammalia','Mammalia','Aves'].map(g=>observations(g).catch(()=>[]))), out=[];
+  for(let i=0;i<100;i++)for(let list of lists)if(list[i])out.push(list[i]);
+  return out
+ }
+ let out=await round(), known=new Set(seenPhotos);
+ if(new Set(out.filter(x=>!known.has(x.id)).map(x=>x.id)).size<16)out.push(...await round());
+ return [...new Map(out.map(x=>[x.id,x])).values()]
 }
 async function animation(){
  if(!$('gif').checked)return [];
- let terms=groups.flatMap(group=>catalog[group].split('|').filter(t=>!recent.includes(key(t))).map(title=>({title,group})));
+ let terms=groups.flatMap(group=>catalog[group].split('|').filter(t=>!recent.includes(key(t))&&!excludedName.test(t)).map(title=>({title,group})));
  if(!terms.length)return [];
  let x=pick(terms), term=x.title.replace(/\s*\([^)]*\)/g,'').trim();
  let q=new URLSearchParams({action:'query',format:'json',origin:'*',generator:'search',gsrsearch:'filemime:image/gif "'+term+'"',gsrnamespace:'6',gsrlimit:'8',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiextmetadatafilter:'Categories|ImageDescription'});
@@ -102,14 +115,13 @@ async function animation(){
   let i=p.imageinfo?.[0], title=p.title.replace(/^File:/i,'').replace(/_/g,' ');
   if(!i||i.mime!=='image/gif'||i.size>2000000||!key(title).includes(key(term)))continue;
   let metadata=JSON.stringify(i.extmetadata||{}).replace(/<[^>]*>/g,' ');
-  if(arthropod.test(title+' '+metadata)||blocked.test((title+' '+metadata).replace(/[_-]+/g,' '))||/logo|seal of|flag|coat of arms|map|diagram|icon/i.test(title))continue;
+  if(excludedName.test(title+' '+metadata)||traces.test(title+' '+metadata)||arthropod.test(title+' '+metadata)||blocked.test((title+' '+metadata).replace(/[_-]+/g,' '))||/logo|seal of|flag|coat of arms|map|diagram|icon/i.test(title))continue;
   return [{id:'gif'+p.pageid,group:x.group,name:title,description:x.title,img:i.url,thumb:i.url,full:true,link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title),credit:'Wikimedia Commons',gif:true}]
  }
  return []
 }
 function prepare(){
- let chosen=shuffle([...groups]).slice(0,2);
- return {main:wiki().catch(()=>[]),extra:Promise.all([...chosen.map(g=>nature(g).catch(()=>[])),animation().catch(()=>[])]).then(a=>a.flat())}
+ return {main:photoBatch().catch(()=>[]),extra:animation().catch(()=>[])}
 }
 function scheduleWarm(){
  clearTimeout(warmTimer);
@@ -117,16 +129,19 @@ function scheduleWarm(){
  warmTimer=setTimeout(()=>{if(!document.hidden&&!prepared&&!running&&!showingFav)prepared=prepare()},3000)
 }
 function add(list,limit){
- let used=new Set(cards.flatMap(x=>[x.id,key(x.name),key(x.description)])), fresh=[],old=[];
- for(let x of shuffle(list)){
-  let keys=[x.id,key(x.name),key(x.description)];
-  if(!allowed(x)||keys.some(k=>used.has(k)))continue;
-  keys.forEach(k=>used.add(k));
-  (keys.some(k=>recent.includes(k))?old:fresh).push(x)
+ let used=new Set([...seenPhotos,...cards.map(x=>x.id)]), counts=new Map(), chosen=[], birds=0;
+ for(let x of list){
+  if(chosen.length>=limit)break;
+  if(!allowed(x)||used.has(x.id))continue;
+  if(x.group==='Aves'&&birds>=Math.max(1,Math.floor(limit/4)))continue;
+  if(x.taxonId&&(counts.get(x.taxonId)||0)>=2)continue;
+  used.add(x.id);if(x.group==='Aves')birds++;if(x.taxonId)counts.set(x.taxonId,(counts.get(x.taxonId)||0)+1);
+  chosen.push(x)
  }
- let chosen=[...fresh,...old].slice(0,limit);
  chosen.forEach(x=>{cards.push(x);tile(x)});
  if(chosen.length){
+  seenPhotos=[...new Set([...chosen.map(x=>x.id),...seenPhotos])].slice(0,10000);
+  write('animal-gallery-photo-ids-v1',seenPhotos);
   recent=[...new Set([...chosen.flatMap(x=>[x.id,key(x.name),key(x.description)]),...recent])].slice(0,900);
   write('animal-gallery-recent-v2',recent)
  }
@@ -144,15 +159,78 @@ async function resolveOriginal(x){
  }
  return x.img||x.thumb
 }
+let layoutFrame=0;
+const sampleCanvas=document.createElement('canvas');
+sampleCanvas.width=48;sampleCanvas.height=36;
+const sampleContext=sampleCanvas.getContext?.('2d',{willReadFrequently:true});
+function isSpectrogram(img){
+ if(!sampleContext)return false;
+ try{
+  sampleContext.drawImage(img,0,0,48,36);
+  let pixels=sampleContext.getImageData(0,0,48,36).data;
+  let purple=0,warm=0,saturated=0,darkEdge=0,edge=0;
+  for(let y=0;y<36;y++)for(let x=0;x<48;x++){
+   let i=(y*48+x)*4,r=pixels[i]/255,g=pixels[i+1]/255,b=pixels[i+2]/255;
+   let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+   if(x<3||x>=45||y<3||y>=33){edge++;if(max<.25)darkEdge++}
+   if(max<.2||d/max<.5)continue;
+   saturated++;
+   let h=d===0?0:max===r?60*((g-b)/d%6):max===g?60*((b-r)/d+2):60*((r-g)/d+4);
+   if(h<0)h+=360;
+   if(h>=255&&h<=345)purple++;
+   if(h<=55||h>=350)warm++;
+  }
+  let n=48*36;
+  return saturated/n>.65&&purple/n>.18&&warm/n>.08&&darkEdge/edge>.28
+ }catch{sampleCanvas.width=48;return false}
+}
+function queueLayout(){
+ if(layoutFrame)return;
+ layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;layoutGallery()})
+}
+function layoutGallery(){
+ let tiles=[...gallery.querySelectorAll('.tile')], width=gallery.clientWidth-12, gap=6;
+ if(!tiles.length||width<=0)return;
+ let fragment=document.createDocumentFragment(), row=[], sum=0;
+ function flush(last=false){
+  if(!row.length)return;
+  let target=Math.min(280,width)*row[0]._scale;
+  let fitted=(width-gap*(row.length-1))/sum;
+  let height=last?Math.min(target,fitted):fitted;
+  let line=document.createElement('div');line.className='photo-row';
+  for(let el of row){
+   el.style.width=(height*el._ratio)+'px';el.style.height=height+'px';line.append(el)
+  }
+  fragment.append(line);row=[];sum=0
+ }
+ for(let el of tiles){
+  row.push(el);sum+=el._ratio;
+  let target=Math.min(280,width)*row[0]._scale;
+  if(sum*target+gap*(row.length-1)>=width)flush()
+ }
+ flush(true);gallery.replaceChildren(fragment)
+}
 function tile(x){
  let el=document.createElement('article');el.className='tile';el.tabIndex=0;el.setAttribute('aria-label',x.name);
- let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=gallery.children.length<8?'eager':'lazy';
- if(x.width&&x.height){img.width=x.width;img.height=x.height}
- img.onload=()=>el.classList.add('ready');img.onerror=()=>el.remove();
+ el._ratio=x.width>0&&x.height>0?x.width/x.height:4/3;el._scale=.85+Math.random()*.3;
+ let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=cards.length<=8?'eager':'lazy';
+ img.crossOrigin='anonymous';
+ img.onload=()=>{
+  if(isSpectrogram(img)){el.remove();cards=cards.filter(c=>c.id!==x.id);queueLayout();return}
+  el.classList.add('ready');
+  if(img.naturalWidth&&img.naturalHeight){
+   let ratio=img.naturalWidth/img.naturalHeight;
+   if(Math.abs(ratio-el._ratio)>.02){el._ratio=ratio;queueLayout()}
+  }
+ };
+ img.onerror=()=>{
+  if(img.hasAttribute('crossorigin')){img.removeAttribute('crossorigin');img.src=x.thumb||x.img;return}
+  el.remove();queueLayout()
+ };
  el.append(img);el.onclick=()=>openPhoto(x);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(x)}};
- gallery.append(el);resolveOriginal(x).then(url=>{if(el.isConnected)img.src=url})
+ gallery.append(el);img.src=x.thumb||x.img;queueLayout()
 }
-function openPhoto(x){current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=x.credit||'';$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
+function openPhoto(x){current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=[x.credit,x.license].filter(Boolean).join(' · ');$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
 function render(list){gallery.replaceChildren();list.forEach(tile)}
 async function load(reset){
  if(running)return;
@@ -162,7 +240,7 @@ async function load(reset){
  $('status').textContent='Загрузка…';$('new').disabled=$('more').disabled=true;
  let main=await batch.main;
  if(reset&&main.length){cards=[];gallery.replaceChildren();window.scrollTo(0,0)}
- let n=add(main,40);
+ let n=add(main,16);
  if(n){
   $('status').textContent='';running=false;$('new').disabled=$('more').disabled=false;
   scheduleWarm();
@@ -171,8 +249,8 @@ async function load(reset){
  if(token!==generation)return;
  if(reset&&!main.length&&extra.length){cards=[];gallery.replaceChildren();window.scrollTo(0,0)}
  let gifs=extra.filter(x=>x.gif), photos=extra.filter(x=>!x.gif);
- n+=add(gifs,Math.min(1,Math.max(0,46-n)));
- n+=add(photos,Math.max(0,46-n));
+ n+=add(gifs,Math.min(1,Math.max(0,16-n)));
+ n+=add(photos,Math.max(0,16-n));
  $('status').textContent=n?'':'Не удалось загрузить фото. Попробуйте ещё раз.';
  if(running){running=false;$('new').disabled=$('more').disabled=false;scheduleWarm()}
 }
@@ -191,6 +269,10 @@ $('gif').onchange=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(warmTimer);else scheduleWarm()});
 window.addEventListener('scroll',()=>{if($('auto').checked&&!showingFav&&!running&&innerHeight+scrollY>document.documentElement.scrollHeight-500)load(false)},{passive:true});
+let lastGalleryWidth=0;
+new ResizeObserver(()=>{
+ if(gallery.clientWidth!==lastGalleryWidth){lastGalleryWidth=gallery.clientWidth;queueLayout()}
+}).observe(gallery);
 load(true);
 </script>
 </body>
