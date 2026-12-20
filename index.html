@@ -7,12 +7,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#30352f;font:14px system-ui,"Segoe UI",sans-serif}
 button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
-#gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:72px;grid-auto-flow:dense;gap:6px;padding:6px;max-width:1800px;margin:auto}
-.tile{position:relative;overflow:hidden;border-radius:5px;background:#e4e5df;cursor:zoom-in;content-visibility:auto;contain-intrinsic-size:220px}
-.tile img{display:block;width:100%;height:100%;object-fit:cover;opacity:0}.tile.ready img{opacity:1}
-.tile .label{position:absolute;bottom:0;left:0;right:0;padding:18px 8px 6px;color:white;background:linear-gradient(transparent,#0009);opacity:0;pointer-events:none}
-.tile:hover .label,.tile:focus .label{opacity:1}
-.a{grid-column:span 4;grid-row:span 4}.b{grid-column:span 3;grid-row:span 3}.c{grid-column:span 2;grid-row:span 2}.d{grid-column:span 3;grid-row:span 2}.e{grid-column:span 4;grid-row:span 3}
+#gallery{columns:4;column-gap:8px;padding:8px;max-width:1800px;margin:auto}
+.tile{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:0 0 8px;border-radius:5px;overflow:hidden;background:#e4e5df;cursor:zoom-in}
+.tile img{display:block;width:100%;height:auto;object-fit:contain;opacity:0}.tile.ready img{opacity:1}
 .foot{text-align:center;padding:20px 10px 36px;color:#646861}.foot button,.tools button,.tools select{border:1px solid #cccfc6;background:#fff;border-radius:7px;padding:8px 12px}
 .tools{position:fixed;right:12px;bottom:12px;z-index:3;display:flex;align-items:end;gap:5px}
 .tools>button,.tools summary{background:#fff;border:1px solid #cdd0c7;border-radius:9px;box-shadow:0 2px 8px #0001;padding:8px 11px;list-style:none}
@@ -20,8 +17,9 @@ button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
 .menu label{display:flex;align-items:center;gap:7px;font-weight:600}.menu button{text-align:left}.tools button:disabled{opacity:.55;cursor:wait}
 .menu{width:175px;max-height:75vh;overflow:auto}
 dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;background:#fff;color:#30352f}dialog::backdrop{background:#000a}dialog img{display:block;max-width:90vw;max-height:74vh;object-fit:contain}dialog .row{display:flex;gap:12px;align-items:center;padding-top:9px;flex-wrap:wrap}dialog a{color:#315c45}dialog button{border:1px solid #ccc;background:white;border-radius:6px;padding:6px 10px}
-@media(max-width:850px){#gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:64px}.a,.b,.d{grid-column:span 3}.c{grid-column:span 2}.e{grid-column:span 4}}
-@media(max-width:480px){#gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:54px;gap:4px;padding:4px}.a,.b,.c,.d,.e{grid-column:span 2}}
+@media(max-width:1100px){#gallery{columns:3}}
+@media(max-width:750px){#gallery{columns:2;column-gap:5px;padding:5px}.tile{margin-bottom:5px}}
+@media(max-width:380px){#gallery{columns:1}}
 </style>
 </head>
 <body>
@@ -46,10 +44,11 @@ const catalog={
  Actinopterygii:'Clownfish|Leafy seadragon|Mandarin fish|Ocean sunfish|Yellow boxfish|Siamese fighting fish|Lionfish|Great barracuda|Atlantic bluefin tuna|Sailfish|Discus (fish)|Moorish idol|Regal blue tang|Archerfish|Blue marlin|Electric eel|Alligator gar|Oceanic triggerfish|Guppy|Zebrafish|Napoleon fish|Stonefish|Flying fish|Oarfish|Sturgeon|Pufferfish|Ribbon eel|Seahorse|Angelfish',
  Mollusca:'Common octopus|Nautilus|Flamboyant cuttlefish|Blue-ringed octopus|Sea angel|Giant African snail|Leaf sheep|Giant squid|Vampire squid|Dumbo octopus|Coconut octopus|Giant Pacific octopus|Giant clam|Chambered nautilus|Spanish dancer (sea slug)|Blue dragon (sea slug)|Cone snail|Violet sea snail|Common cuttlefish|Ramshorn snail'
 };
-const groups=Object.keys(catalog), sizes=['a','b','c','d','e'];
+const groups=Object.keys(catalog);
 const blocked=/\b(dead|death|died|carcass\w*|corpse\w*|roadkill|killed|decompos\w*|skulls?|skeleton\w*|dried|blood\w*|injur\w*|dissect\w*|necrops\w*|autopsy|anatomy|anatomical|mutilat\w*|wound\w*|bleed\w*|gore|gruesome|surg\w*|amputat\w*|predation|feeding|hunt\w*|prey|eviscerat\w*|entrails|viscera|taxiderm\w*|specimen\w*|preserved|formalin|stomach contents|parasite\w*|infest\w*|nude|sexual\w*|porn\w*)\b|мертв|мёртв|труп|кров|скелет|разлож|вскрыт|расчлен|ранен|падал|препарат|паразит|порн/i;
 const arthropod=/\b(arthropod\w*|arthropoda|insect\w*|arachnid\w*|arachnida|araneae|amblypygi|scorpiones|opiliones|acari|acarina|solifugae|uropygI|crustacea\w*|myriapoda|chilopoda|diplopoda|spider\w*|scorpion\w*|tarantula\w*|whip spider|harvestm[ae]n|vinegaroon\w*|ticks?|mites?|butterfl\w*|moths?|beetles?|mosquito\w*|wasps?|dragonfl\w*|caterpillar\w*|centipede\w*|millipede\w*|crabs?|lobsters?|shrimps?|prawns?|crayfish|krill|barnacles?|copepods?|isopods?|amphipods?|ostracods?|fleas?|aphids?|ants?|honeybees?|bees?|cockroach\w*|mantis|silverfish|woodlice|horseshoe crab)\b/i;
 const key=s=>String(s||'').toLowerCase().replace(/[_\s]+/g,' ').trim();
+function originalUrl(url){return String(url||'').replace(/\/(square|small|medium|large)\./,'/original.')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
@@ -75,20 +74,21 @@ function selection(){
 }
 async function wiki(){
  let selected=selection(), lookup=new Map(selected.map(x=>[key(x.title),x]));
- let q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'pageimages|info',inprop:'url',piprop:'thumbnail|name',pithumbsize:'640',titles:selected.map(x=>x.title).join('|'),redirects:'1'});
+ let q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'pageimages|info',inprop:'url',piprop:'original|name',pilicense:'free',titles:selected.map(x=>x.title).join('|'),redirects:'1'});
  let d=await json('https://en.wikipedia.org/w/api.php?'+q);
  for(let n of [...(d.query?.normalized||[]),...(d.query?.redirects||[])]){let v=lookup.get(key(n.from));if(v)lookup.set(key(n.to),v)}
- return shuffle(Object.values(d.query?.pages||{})).filter(p=>p.thumbnail?.source&&lookup.has(key(p.title))).map(p=>({
+ return shuffle(Object.values(d.query?.pages||{})).filter(p=>p.original?.source&&lookup.has(key(p.title))).map(p=>({
   id:'wiki'+p.pageid,group:lookup.get(key(p.title)).group,name:p.title,description:lookup.get(key(p.title)).title,
-  img:p.thumbnail.source,thumb:p.thumbnail.source,filename:p.pageimage||'',link:p.pageimage?'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(p.pageimage):p.fullurl||'https://en.wikipedia.org/?curid='+p.pageid,credit:'Wikipedia · автор и лицензия на странице файла'
+  img:p.original.source,thumb:p.original.source,width:p.original.width,height:p.original.height,full:true,filename:p.pageimage||'',link:p.pageimage?'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(p.pageimage):p.fullurl||'https://en.wikipedia.org/?curid='+p.pageid,credit:'Wikipedia · автор и лицензия на странице файла'
  })).filter(allowed)
 }
 async function nature(group){
  let q=new URLSearchParams({iconic_taxa:group,rank:'species',locale:'en',per_page:'6',page:String(1+Math.floor(Math.random()*45)),order_by:'id'});
  let d=await json('https://api.inaturalist.org/v1/taxa?'+q);
  return (d.results||[]).filter(t=>t.iconic_taxon_name===group&&t.default_photo?.medium_url).map(t=>({
-  id:'inat'+t.id,group,name:t.preferred_common_name||t.name,description:t.name,thumb:t.default_photo.medium_url,
-  img:t.default_photo.medium_url.replace('/medium.','/large.'),link:'https://www.inaturalist.org/taxa/'+t.id,credit:t.default_photo.attribution||'iNaturalist'
+  id:'inat'+t.id,group,name:t.preferred_common_name||t.name,description:t.name,
+  thumb:originalUrl(t.default_photo.medium_url),img:originalUrl(t.default_photo.medium_url),full:true,
+  link:'https://www.inaturalist.org/taxa/'+t.id,credit:t.default_photo.attribution||'iNaturalist'
  })).filter(allowed)
 }
 async function animation(){
@@ -103,7 +103,7 @@ async function animation(){
   if(!i||i.mime!=='image/gif'||i.size>2000000||!key(title).includes(key(term)))continue;
   let metadata=JSON.stringify(i.extmetadata||{}).replace(/<[^>]*>/g,' ');
   if(arthropod.test(title+' '+metadata)||blocked.test((title+' '+metadata).replace(/[_-]+/g,' '))||/logo|seal of|flag|coat of arms|map|diagram|icon/i.test(title))continue;
-  return [{id:'gif'+p.pageid,group:x.group,name:title,description:x.title,img:i.url,thumb:i.url,link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title),credit:'Wikimedia Commons',gif:true}]
+  return [{id:'gif'+p.pageid,group:x.group,name:title,description:x.title,img:i.url,thumb:i.url,full:true,link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title),credit:'Wikimedia Commons',gif:true}]
  }
  return []
 }
@@ -132,15 +132,27 @@ function add(list,limit){
  }
  return chosen.length
 }
-function tile(x){
- let el=document.createElement('article');el.className='tile '+pick(sizes);el.tabIndex=0;el.setAttribute('aria-label',x.name);
- let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=gallery.children.length<8?'eager':'lazy';
- img.onload=()=>el.classList.add('ready');img.onerror=()=>el.remove();
- let label=document.createElement('div');label.className='label';label.textContent=x.name;
- el.append(img,label);el.onclick=()=>openPhoto(x);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(x)}};
- gallery.append(el);img.src=x.thumb
+async function resolveOriginal(x){
+ if(x.full)return x.img;
+ if(x.id.startsWith('inat'))return originalUrl(x.img||x.thumb);
+ if(x.id.startsWith('wiki')){
+  try{
+   let q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'pageimages',piprop:'original',pageids:x.id.slice(4)});
+   let d=await json('https://en.wikipedia.org/w/api.php?'+q);
+   return Object.values(d.query?.pages||{})[0]?.original?.source||x.img;
+  }catch{return x.img}
+ }
+ return x.img||x.thumb
 }
-function openPhoto(x){current=x;$('large').src=x.img;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=x.credit||'';$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal()}
+function tile(x){
+ let el=document.createElement('article');el.className='tile';el.tabIndex=0;el.setAttribute('aria-label',x.name);
+ let img=document.createElement('img');img.alt=x.name;img.decoding='async';img.loading=gallery.children.length<8?'eager':'lazy';
+ if(x.width&&x.height){img.width=x.width;img.height=x.height}
+ img.onload=()=>el.classList.add('ready');img.onerror=()=>el.remove();
+ el.append(img);el.onclick=()=>openPhoto(x);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(x)}};
+ gallery.append(el);resolveOriginal(x).then(url=>{if(el.isConnected)img.src=url})
+}
+function openPhoto(x){current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=x.credit||'';$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
 function render(list){gallery.replaceChildren();list.forEach(tile)}
 async function load(reset){
  if(running)return;
