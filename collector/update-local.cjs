@@ -20,7 +20,7 @@ try{
  command(process.execPath,['collector/build-manifest.cjs'],true);
  if(!command('git',['status','--porcelain','--','gallery'])){console.log('No gallery changes');process.exit(0)}
  command('git',['add','--','gallery'],true);
- command('git',['-c','user.name=Codex','-c','user.email=codex@users.noreply.github.com','commit','-m','Add curated gallery previews'],true);
+ command('git',['-c','user.name=Codex','-c','user.email=codex@users.noreply.github.com','commit','--quiet','-m','Add curated gallery previews'],true);
  command('git',['push','origin','main'],true);
  console.log('Published gallery count:',count())
 }catch(e){console.error(e.message);process.exitCode=1}
