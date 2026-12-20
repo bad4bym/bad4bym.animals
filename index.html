@@ -86,6 +86,22 @@ function scheduleFill(){
 async function json(url){
  let r=await fetch(url,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error(r.status);return r.json()
 }
+let inatQueue=Promise.resolve(),nextInatRequest=0,inatFailures=0,lastSearchFailed=false;
+const INAT_INTERVAL=1100;
+function inatJson(url,revision){
+ let request=inatQueue.then(async()=>{
+  if(revision!==qualityRevision||inatFailures>=2)throw Error('cancelled');
+  let wait=nextInatRequest-Date.now();if(wait>0)await new Promise(r=>setTimeout(r,wait));
+  if(revision!==qualityRevision||inatFailures>=2)throw Error('cancelled');
+  nextInatRequest=Date.now()+INAT_INTERVAL;
+  try{let data=await json(url);inatFailures=0;return data}catch(e){
+   inatFailures++;
+   if(e.message==='429')nextInatRequest=Math.max(nextInatRequest,Date.now()+5000);
+   throw e
+  }
+ });
+ inatQueue=request.catch(()=>{});return request
+}
 function allowed(x){return acceptable(x)&&!spectral.test([x.name,x.description,x.credit,x.filename].join(' '))&&!blocked.test([x.name,x.description,x.credit,x.filename].join(' ').replace(/[_-]+/g,' '))}
 const trailCamera=/camera[ -]?trap|trail[ -]?cam|game[ -]?cam|infrared camera|фотоловуш/i;
 let detectorPromise=null, inferenceQueue=Promise.resolve(), detectorBroken=false;
@@ -174,22 +190,28 @@ async function visualAccept(x,strict=$('strict').checked){
   return await result
  }catch{return false}
 }
-async function featuredGroup(group,ids){
+async function featuredGroup(group,ids,revision){
  let q=new URLSearchParams({
-  taxon_id:ids.join(','),order_by:'observed_on',order:Math.random()<.5?'asc':'desc',
-  per_page:'60',page:String(1+Math.floor(Math.random()*3)),
+  ...(ids?{taxon_id:ids.join(',')}:{iconic_taxa:group}),order_by:Math.random()<.5?'observed_on':'id',order:Math.random()<.5?'asc':'desc',
+  per_page:'120',page:String(1+Math.floor(Math.random()**2*24)),
   quality_grade:'research',photos:'true',photo_license:'cc0,cc-by,cc-by-sa',
   term_id:'22',term_value_id:'24',locale:'en'
  });
- let d=await json('https://api.inaturalist.org/v1/observations?'+q);
- if(!d.results?.length&&q.get('page')!=='1'){
-  q.set('page','1');d=await json('https://api.inaturalist.org/v1/observations?'+q)
+ if(!ids&&Math.random()<.75){
+  let year=2005+Math.floor(Math.random()*(new Date().getFullYear()-2004));
+  q.set('d1',year+'-01-01');q.set('d2',year+'-12-31')
  }
- let byTaxon=new Map(ids.map(id=>[id,[]]));
+ let d=await inatJson('https://api.inaturalist.org/v1/observations?'+q,revision);
+ if(!d.results?.length&&d.total_results>0&&q.get('page')!=='1'){
+  let pages=Math.max(1,Math.min(83,Math.ceil((d.total_results||0)/120)));
+  q.set('page',String(1+Math.floor(Math.random()*pages)));
+  d=await inatJson('https://api.inaturalist.org/v1/observations?'+q,revision)
+ }
+ let byTaxon=new Map((ids||[]).map(id=>[id,[]]));
  for(let o of d.results||[]){
   let t=o.taxon,p=o.photos?.[0],annotations=o.annotations||[];
   if(!t||t.iconic_taxon_name!==group||t.rank_level>10||!p?.id||!p.url)continue;
-  let species=ids.find(id=>id===t.id||(t.ancestor_ids||[]).includes(id));
+  let species=ids?ids.find(id=>id===t.id||(t.ancestor_ids||[]).includes(id)):t.id;
   if(!species||!['cc0','cc-by','cc-by-sa'].includes(p.license_code))continue;
   if((o.sounds||[]).length||annotations.some(a=>a.controlled_attribute_id===17&&a.controlled_value_id===19))continue;
   if(!annotations.some(a=>a.controlled_attribute_id===22&&a.controlled_value_id===24))continue;
@@ -203,6 +225,7 @@ async function featuredGroup(group,ids){
    credit:p.attribution||'iNaturalist',license:p.license_code
   };
   if(!allowed(x)||seenPhotos.includes(x.id)||seenObservations.includes(o.id))continue;
+  if(!byTaxon.has(species))byTaxon.set(species,[]);
   byTaxon.get(species).push({x,score:Math.log1p(o.faves_count||0)*2+Math.random()*1.5})
  }
  return [...byTaxon.values()].map(a=>a.sort((u,v)=>v.score-u.score).slice(0,2).map(v=>v.x)).filter(a=>a.length)
@@ -216,43 +239,51 @@ function chooseSpecies(ids,n){
 async function fillLivePool(revision){
  let strict=$('strict').checked;
  if(strict)visualDetector();
- let mammalCount=0, birdCount=0;
+ lastSearchFailed=false;inatFailures=0;
+ let consecutiveFailures=0;
+ let mammalCount=photoPool.filter(x=>x.group==='Mammalia').length, birdCount=photoPool.filter(x=>x.group==='Aves').length;
  let mammals=chooseSpecies(featuredMammals,20),birds=chooseSpecies(featuredBirds,8);
- async function round(m,b){
+ async function round(m,b,broad=false){
   let jobs=[];
-  for(let i=0;i<m.length;i+=3)jobs.push(['Mammalia',m.slice(i,i+3)]);
-  for(let i=0;i<b.length;i+=3)jobs.push(['Aves',b.slice(i,i+3)]);
-  shuffle(jobs);
+  for(let i=0;i<m.length;i+=10)jobs.push(['Mammalia',m.slice(i,i+10)]);
+  for(let i=0;i<b.length;i+=10)jobs.push(['Aves',b.slice(i,i+10)]);
+  if(broad)for(let i=0;i<3;i++)jobs.push(['Mammalia',null]);
+  if(broad)for(let i=0;i<2;i++)jobs.push(['Aves',null]);
   let next=0;
-  await Promise.all(Array.from({length:6},async()=>{
-   while(next<jobs.length&&revision===qualityRevision&&(mammalCount<14||birdCount<5)){
+  await Promise.all(Array.from({length:2},async()=>{
+   while(next<jobs.length&&revision===qualityRevision&&consecutiveFailures<2&&(mammalCount<14||birdCount<5)){
     let [group,ids]=jobs[next++], lists;
     if((group==='Mammalia'&&mammalCount>=14)||(group==='Aves'&&birdCount>=5))continue;
-    try{lists=await featuredGroup(group,ids)}catch{continue}
-    for(let candidates of lists){
-     if(revision!==qualityRevision)break;
-     for(let x of candidates){
-      if(queuedPhotos.has(x.id)||seenPhotos.includes(x.id)||seenObservations.includes(x.observationId))continue;
-      if(!await visualAccept(x,strict)||revision!==qualityRevision)continue;
+    try{lists=await featuredGroup(group,ids,revision);consecutiveFailures=0}catch{if(revision===qualityRevision){lastSearchFailed=true;consecutiveFailures++}continue}
+    let index=0;
+    await Promise.all(Array.from({length:Math.min(4,lists.length)},async()=>{
+     while(index<lists.length&&revision===qualityRevision){
       if(group==='Mammalia'&&mammalCount>=14||group==='Aves'&&birdCount>=5)break;
-      queuedPhotos.add(x.id);photoPool.push(x);
-      if(group==='Mammalia')mammalCount++;else birdCount++;
-      wakePhotoWaiters();break
+      let candidates=lists[index++];
+      for(let x of candidates){
+       if(queuedPhotos.has(x.id)||seenPhotos.includes(x.id)||seenObservations.includes(x.observationId))continue;
+       if(!await visualAccept(x,strict)||revision!==qualityRevision||queuedPhotos.has(x.id))continue;
+       if(group==='Mammalia'&&mammalCount>=14||group==='Aves'&&birdCount>=5)break;
+       queuedPhotos.add(x.id);photoPool.push(x);
+       if(group==='Mammalia')mammalCount++;else birdCount++;
+       wakePhotoWaiters();break
+      }
      }
-    }
+    }))
    }
   }))
  }
  await round(mammals,birds);
- if(revision===qualityRevision&&(mammalCount<12||birdCount<4)){
-  await round(chooseSpecies(featuredMammals.filter(id=>!mammals.includes(id)),8),
-   chooseSpecies(featuredBirds.filter(id=>!birds.includes(id)),4))
+ if(revision===qualityRevision&&consecutiveFailures<2&&(mammalCount<12||birdCount<4)){
+  await round(chooseSpecies(featuredMammals.filter(id=>!mammals.includes(id)),featuredMammals.length),
+   chooseSpecies(featuredBirds.filter(id=>!birds.includes(id)),featuredBirds.length))
  }
+ if(revision===qualityRevision&&consecutiveFailures<2&&(mammalCount<12||birdCount<4))await round([],[],true);
 }
 async function photoBatch(limit=16,start=true,token){
  let minimum=Math.min(4,limit);
  let minimumMammals=Math.min(3,Math.max(1,minimum-1));
- if(photoPool.length<minimum&&!fillTask&&start){
+ if((photoPool.length<minimum||photoPool.filter(x=>x.group==='Mammalia').length<minimumMammals)&&!fillTask&&start){
   let task=fillLivePool(qualityRevision).catch(()=>[]);
   fillTask=task;
   task.finally(()=>{if(fillTask===task)fillTask=null;wakePhotoWaiters()})
@@ -265,7 +296,7 @@ async function photoBatch(limit=16,start=true,token){
  let pool=shuffle(photoPool.filter(x=>!seenPhotos.includes(x.id)&&!seenObservations.includes(x.observationId)));
  pool.sort((a,b)=>Number(recentTaxa.slice(0,24).includes(a.taxonId))-Number(recentTaxa.slice(0,24).includes(b.taxonId)));
  let birdLimit=Math.floor(limit/4), mammalLimit=limit-birdLimit;
- let mammals=pool.filter(x=>x.group==='Mammalia').slice(0,mammalLimit),birds=pool.filter(x=>x.group==='Aves').slice(0,birdLimit);
+ let mammals=pool.filter(x=>x.group==='Mammalia').slice(0,mammalLimit),birds=pool.filter(x=>x.group==='Aves').slice(0,Math.min(limit-mammals.length,Math.max(1,birdLimit)));
  let selected=[];
  for(let i=0;i<mammalLimit;i++){if(mammals[i])selected.push(mammals[i]);if(i%3===2&&birds[Math.floor(i/3)])selected.push(birds[Math.floor(i/3)])}
  selected.push(...birds.filter(x=>!selected.includes(x)));
@@ -431,9 +462,12 @@ window.addEventListener('scroll',closePhotoMenu,{passive:true});
 function openPhoto(x){closePhotoMenu();current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;$('credit').textContent=[x.credit,x.license].filter(Boolean).join(' · ');$('save').textContent=saved.some(s=>s.id===x.id)?'♥':'♡';$('viewer').showModal();resolveOriginal(x).then(url=>{if(current===x&&$('viewer').open)$('large').src=url})}
 function render(list){gallery.replaceChildren();list.forEach(tile)}
 async function completeBatch(token,remaining){
+ let refilled=false;
  try{
   while(remaining>0&&token===generation&&!showingFav){
-   let list=await photoBatch(remaining,false,token);
+   let start=!refilled&&!fillTask;
+   if(start)refilled=true;
+   let list=await photoBatch(remaining,start,token);
    if(token!==generation||showingFav)break;
    let count=add(list,remaining);if(!count)break;remaining-=count
   }
@@ -461,7 +495,7 @@ async function load(reset){
  let gifs=extra.filter(x=>x.gif), photos=extra.filter(x=>!x.gif);
  n+=add(gifs,Math.min(1,Math.max(0,16-n)));
  n+=add(photos,Math.max(0,16-n));
- $('status').textContent=n?'':'Нет подходящих фото. Попробуйте ещё раз.';
+ $('status').textContent=n?'':lastSearchFailed?'Источник временно недоступен. Повторите поиск.':'Новых подходящих фото пока нет. Повторите поиск.';
  if(running){running=false;$('new').disabled=$('more').disabled=false}
  if(n&&n<16){draining=token;completeBatch(token,16-n).catch(()=>{})}
  else if(draining===token){draining=0;scheduleFill()}
