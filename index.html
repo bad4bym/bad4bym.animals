@@ -18,10 +18,6 @@ button,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
 .menu label{display:flex;align-items:center;gap:7px;font-weight:600}.menu button{text-align:left}.tools button:disabled{opacity:.55;cursor:wait}
 .menu{width:220px;max-height:75vh;overflow:auto}.setting small{display:block;margin:2px 0 0 23px;color:#646861;font-weight:400;line-height:1.3}
 dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;background:#fff;color:#30352f}dialog::backdrop{background:#000a}dialog img{display:block;max-width:90vw;max-height:74vh;object-fit:contain}dialog .row{display:flex;gap:12px;align-items:center;padding-top:9px;flex-wrap:wrap}dialog a{color:#315c45}dialog button{border:1px solid #ccc;background:white;border-radius:6px;padding:6px 10px}
-#photoMenu{position:fixed;z-index:10;background:white;border:1px solid #cdd0c7;padding:5px;box-shadow:0 4px 16px #0003}
-#photoMenu button,#photoMenu a{display:block;width:100%;padding:8px 12px;text-align:left;color:#30352f;background:white;border:0;text-decoration:none;font:inherit;cursor:pointer}
-#photoMenu button:hover,#photoMenu a:hover{background:#eee}
-#notice{position:fixed;bottom:12px;left:12px;z-index:11;background:#294c3d;color:white;padding:9px 13px}
 </style>
 </head>
 <body>
@@ -36,9 +32,7 @@ dialog{border:0;border-radius:10px;padding:12px;max-width:95vw;max-height:95vh;b
 <div class="setting"><label><input id="auto" type="checkbox" checked> Автоподгрузка</label><small>Добавлять фото при прокрутке.</small></div>
 <div class="setting"><label><input id="strict" type="checkbox"> Строгий ИИ-отбор</label><small>Проверять размер животного в кадре. Загрузка медленнее.</small></div>
 </div></details></div>
-<dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="copyLarge">Скопировать оригинал</button><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
-<div id="photoMenu" hidden><button id="copyOriginal">Скопировать оригинал</button><a id="openOriginal" target="_blank" rel="noopener">Открыть оригинал ↗</a></div>
-<div id="notice" role="status" hidden></div>
+<dialog id="viewer"><img id="large" alt=""><div class="row"><strong id="name"></strong><a id="source" target="_blank" rel="noopener">Источник ↗</a><button id="save">♡</button><button id="close">✕</button></div><small id="credit"></small></dialog>
 <script>
 const $=id=>document.getElementById(id), gallery=$('gallery');
 const catalog={
@@ -459,56 +453,10 @@ function tile(x){
   el.remove();scheduleFill()
  };
  el.append(img);el.onclick=()=>openPhoto(x);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(x)}};
- el.oncontextmenu=e=>{e.preventDefault();showPhotoMenu(x,e.clientX,e.clientY)};
  gallery.append(el);img.src=x.thumb||x.img
 }
-let menuPhoto=null, noticeTimer=0;
-function notice(message){
- $('notice').textContent=message;$('notice').hidden=false;
- clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,3500)
-}
-function closePhotoMenu(){$('photoMenu').hidden=true;menuPhoto=null}
-function showPhotoMenu(x,px,py){
- menuPhoto=x;let menu=$('photoMenu');menu.hidden=false;$('openOriginal').href=x.img||x.thumb;
- let r=menu.getBoundingClientRect();
- menu.style.left=Math.max(0,Math.min(px,innerWidth-r.width))+'px';
- menu.style.top=Math.max(0,Math.min(py,innerHeight-r.height))+'px'
-}
-async function originalPng(x){
- let url=await resolveOriginal(x),r=await fetch(url,{signal:AbortSignal.timeout(30000)});
- if(!r.ok)throw Error('image');let blob=await r.blob();
- if(blob.type==='image/png')return blob;
- let bitmap=await createImageBitmap(blob),canvas=document.createElement('canvas');
- canvas.width=bitmap.width;canvas.height=bitmap.height;
- canvas.getContext('2d').drawImage(bitmap,0,0);bitmap.close();
- return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('png')),'image/png'))
-}
-async function copyOriginal(x){
- if(!x)return;
- if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){
-  notice('Копирование недоступно. Открой оригинал через меню.');return
- }
- try{
-  let png=originalPng(x);png.catch(()=>{});
-  await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
-  if($('viewer').open){
-   $('copyLarge').textContent='Скопировано';
-   setTimeout(()=>$('copyLarge').textContent='Скопировать оригинал',2500)
-  }else notice('Оригинал скопирован')
- }catch{
-  if($('viewer').open){
-   $('copyLarge').textContent='Не удалось скопировать';
-   setTimeout(()=>$('copyLarge').textContent='Скопировать оригинал',2500)
-  }else notice('Не удалось скопировать. Открой оригинал через меню.')
- }
-}
-$('copyOriginal').onclick=()=>{let x=menuPhoto;closePhotoMenu();copyOriginal(x)};
-$('copyLarge').onclick=()=>copyOriginal(current);
-document.addEventListener('pointerdown',e=>{if(!$('photoMenu').contains(e.target))closePhotoMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhotoMenu()});
-window.addEventListener('scroll',closePhotoMenu,{passive:true});
 function openPhoto(x){
- closePhotoMenu();current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;
+ current=x;$('large').alt=x.name;$('name').textContent=x.name;$('source').href=x.link;
  let credit=$('credit');credit.replaceChildren();credit.append(document.createTextNode(x.credit||''));
  if(x.license){
   credit.append(document.createTextNode(' · '));
