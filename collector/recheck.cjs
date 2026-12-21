@@ -9,7 +9,7 @@ async function run(){
  try{
   for(let i=0;i<items.length;i++){
    let x=items[i],name=decodeURIComponent(x.link).replace(/_/g,' '),p=path.resolve(root,x.thumb);
-   if(path.dirname(p)!==previews)throw Error('Unexpected preview path');
+   if(!p.startsWith(previews+path.sep))throw Error('Unexpected preview path');
    let valid=!unwanted.test(name)&&await filter.check(decode(fs.readFileSync(p)),x.group);
    (valid?kept:removed).push(x);
    if((i+1)%50===0)console.log('Checked',i+1,'of',items.length)
@@ -17,7 +17,7 @@ async function run(){
  }finally{filter.dispose()}
  if(process.argv.includes('--apply')){
   fs.writeFileSync(file,JSON.stringify(kept,null,1)+'\n');
-  for(let x of removed){let p=path.resolve(root,x.thumb);if(path.dirname(p)===previews&&fs.existsSync(p))fs.unlinkSync(p)}
+ for(let x of removed){let p=path.resolve(root,x.thumb);if(p.startsWith(previews+path.sep)&&fs.existsSync(p))fs.unlinkSync(p)}
  }
  console.log(JSON.stringify({kept:kept.length,removed:removed.length,applied:process.argv.includes('--apply')}))
 }

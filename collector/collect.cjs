@@ -102,10 +102,11 @@ async function candidate(page,taxon,records){
  if(!await subjectFilter.check(test,taxon.group))return null;
  let jpg;for(let q of [72,62,52]){jpg=Buffer.from(encode(small,q).data);if(jpg.length<=maxBytes)break}
  if(jpg.length>maxBytes)return null;
- let filename=page.pageid+'.jpg';
- fs.writeFileSync(path.join(previews,filename),jpg);
+ let bucket=(Number(page.pageid)%16).toString(16).padStart(2,'0');
+ let filename=page.pageid+'.jpg',bucketDir=path.join(previews,bucket);
+ fs.mkdirSync(bucketDir,{recursive:true});fs.writeFileSync(path.join(bucketDir,filename),jpg);
  return {id,group:taxon.group,taxonId:taxon.id,name:taxon.common,description:taxon.name,
-  img:i.url,thumb:'gallery/previews/'+filename,width:small.width,height:small.height,full:true,
+  img:i.url,thumb:'gallery/previews/'+bucket+'/'+filename,width:small.width,height:small.height,full:true,
   link:i.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(page.title),
   credit:author||'Wikimedia Commons',license:lic.label,licenseUrl:lic.url,sha1:i.sha1,dhash:dh}
 }
