@@ -1,5 +1,5 @@
 {
- "cursor": 16,
+ "cursor": 69,
  "species": {
   "39": {
    "categories": [
@@ -14,7 +14,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 27
+   "offset": 34
   },
   "473": {
    "categories": [
@@ -70,7 +70,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 24
+   "offset": 32
   },
   "906": {
    "categories": [
@@ -117,7 +117,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 39
+   "offset": 46
   },
   "2548": {
    "categories": [
@@ -133,7 +133,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 16
+   "offset": 24
   },
   "2599": {
    "categories": [
@@ -199,9 +199,9 @@
     "Category:Columba livia in flight",
     "Category:Columba livia nests"
    ],
-   "at": 0,
+   "at": 1,
    "cont": null,
-   "offset": 18
+   "offset": 0
   },
   "3048": {
    "categories": [
@@ -242,7 +242,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 16
+   "offset": 24
   },
   "3460": {
    "categories": [
@@ -286,7 +286,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 22
+   "offset": 45
   },
   "3820": {
    "categories": [
@@ -616,7 +616,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 17
+   "offset": 23
   },
   "4981": {
    "categories": [
@@ -737,7 +737,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 14
+   "offset": 21
   },
   "5268": {
    "categories": [
@@ -792,7 +792,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 23
+   "offset": 31
   },
   "5479": {
    "categories": [
@@ -809,7 +809,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 12
+   "offset": 19
   },
   "6317": {
    "categories": [
@@ -904,7 +904,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 32
+   "offset": 41
   },
   "6937": {
    "categories": [
@@ -1040,7 +1040,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 21
+   "offset": 30
   },
   "7107": {
    "categories": [
@@ -1114,7 +1114,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 37
+   "offset": 47
   },
   "8021": {
    "categories": [
@@ -1226,7 +1226,7 @@
     "Category:Quality images of Cardinalis cardinalis",
     "Category:Videos of Cardinalis cardinalis"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -1525,7 +1525,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 18
+   "offset": 34
   },
   "12942": {
    "categories": [
@@ -1657,7 +1657,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 21
+   "offset": 32
   },
   "14801": {
    "categories": [
@@ -1705,7 +1705,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 14
+   "offset": 23
   },
   "14886": {
    "categories": [
@@ -1844,7 +1844,7 @@
    ],
    "at": 2,
    "cont": null,
-   "offset": 0
+   "offset": 7
   },
   "19018": {
    "categories": [
@@ -1890,7 +1890,7 @@
     "Category:Psittacus erithacus on stamps",
     "Category:Quality images of Psittacus erithacus"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -1909,8 +1909,11 @@
     "Category:Videos of Tyto alba"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 34
+   "cont": {
+    "gcmcontinue": "file|545241464f20414d20554e4b454e57c3844c444348454e2030392e4a5047|151390592",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "40509": {
    "categories": [
@@ -1976,7 +1979,7 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|414e4e55414c205245504f5254204f4620544845205452555354454553204f462054484520414d45524943414e204d555345554d204f46204e41545552414c20484953544f525920464f522054484520594541522028313931382920283134353935373439303339292e4a5047|42724908",
+    "gcmcontinue": "file|4845542044494552204d4f4554204d45542045454e2053504f4e53204e4154204745484f5544454e20574f5244454e20544547454e2055495444524f47454e2c2042455354414e444445454c4e52203932312d353939372e4a5047|66608283",
     "continue": "gcmcontinue||"
    },
    "offset": 0
@@ -2006,7 +2009,7 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|444f5253414c2046494e20414e44204241434b204f4620412048554d504241434b205748414c45204f4646204152524149414c20444f204341424f2c204252415a494c2e4a5047|133325783",
+    "gcmcontinue": "file|48554d504241434b205748414c45204e455720454e474c414e4420323031392044534320303233372e4a5047|148632376",
     "continue": "gcmcontinue||"
    },
    "offset": 0
@@ -2095,7 +2098,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 22
+   "offset": 23
   },
   "41670": {
    "categories": [
@@ -2316,8 +2319,11 @@
     "Category:Lontra canadensis of Seedskadee National Wildlife Refuge"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 46
+   "cont": {
+    "gcmcontinue": "file|4e4f52544820414d45524943414e205249564552204f5454455220545241434b2c204b494e47532052495645522c2041524b414e5341532e4a5047|25713816",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "41789": {
    "categories": [
@@ -2376,8 +2382,11 @@
     "Category:Quality images of Enhydra lutris"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 23
+   "cont": {
+    "gcmcontinue": "file|534541204f5454455220283234383130363630383238292e4a5047|159502482",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "41880": {
    "categories": [
@@ -2452,7 +2461,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 12
+   "offset": 27
   },
   "41964": {
    "categories": [
@@ -2475,7 +2484,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 12
+   "offset": 25
   },
   "41967": {
    "categories": [
@@ -2496,7 +2505,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 23
+   "offset": 36
   },
   "41970": {
    "categories": [
@@ -2516,7 +2525,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 13
+   "offset": 37
   },
   "41976": {
    "categories": [
@@ -2564,7 +2573,7 @@
    ],
    "at": 2,
    "cont": null,
-   "offset": 0
+   "offset": 7
   },
   "42042": {
    "categories": [
@@ -2754,7 +2763,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 21
+   "offset": 30
   },
   "42161": {
    "categories": [
@@ -2904,8 +2913,11 @@
     "Category:Quality images of Odocoileus virginianus"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 28
+   "cont": {
+    "gcmcontinue": "file|4f444f434f494c4555532056495247494e49414e555320434c4f5345204255434b20494e205348454e414e444f4148204e4154494f4e414c205041524b2e4a5047|179639663",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "42240": {
    "categories": [
@@ -3196,7 +3208,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 26
+   "offset": 32
   },
   "42955": {
    "categories": [
@@ -3229,8 +3241,11 @@
     "Category:Videos of Phascolarctos cinereus"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 41
+   "cont": {
+    "gcmcontinue": "file|4b4f414c4120414e44204a4f45592d4d41515541524945204649454c44532030372e4a5047|200119100",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "43009": {
    "categories": [
@@ -3417,11 +3432,8 @@
     "Category:Ornithorhynchus anatinus in zoos",
     "Category:Quality images of Ornithorhynchus anatinus"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|5343484e4142454c5449455220312e4a5047|3607479",
-    "continue": "gcmcontinue||"
-   },
+   "at": 1,
+   "cont": null,
    "offset": 0
   },
   "43239": {
@@ -3450,7 +3462,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 13
+   "offset": 20
   },
   "43335": {
    "categories": [
@@ -3507,7 +3519,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 21
+   "offset": 42
   },
   "43411": {
    "categories": [
@@ -3592,7 +3604,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 28
+   "offset": 39
   },
   "43580": {
    "categories": [
@@ -3605,7 +3617,7 @@
     "Category:Side views of Gorilla gorilla",
     "Category:Videos of Gorilla gorilla"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -3620,7 +3632,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 14
+   "offset": 29
   },
   "43615": {
    "categories": [
@@ -3646,7 +3658,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 21
+   "offset": 36
   },
   "43694": {
    "categories": [
@@ -3672,7 +3684,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 18
+   "offset": 25
   },
   "43697": {
    "categories": [
@@ -3972,8 +3984,11 @@
     "Category:Videos of Marmota marmota"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 46
+   "cont": {
+    "gcmcontinue": "file|434f4c204445532054454e5445532032323038204d2c2041434345535349424c452041555820504552534f4e4e455320c380204d4f42494c4954c3892052c38944554954452030362e4a5047|68868177",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "46086": {
    "categories": [
@@ -4207,7 +4222,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 34
+   "offset": 44
   },
   "74442": {
    "categories": [
@@ -4221,7 +4236,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 26
+   "offset": 38
   },
   "74831": {
    "categories": [
@@ -4242,7 +4257,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 9
+   "offset": 22
   },
   "74832": {
    "categories": [
@@ -4350,7 +4365,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 18
+   "offset": 28
   },
   "123070": {
    "categories": [
@@ -4387,7 +4402,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 26
+   "offset": 44
   },
   "144510": {
    "categories": [
@@ -4647,7 +4662,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 19
+   "offset": 28
   },
   "201282": {
    "categories": [
@@ -5156,7 +5171,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 22
+   "offset": 28
   },
   "1510571": {
    "categories": [
@@ -5218,9 +5233,9 @@
     "Category:Lophorina superba",
     "Category:Lophorina superba on stamps"
    ],
-   "at": 0,
+   "at": 1,
    "cont": null,
-   "offset": 17
+   "offset": 0
   },
   "1647419": {
    "categories": [
