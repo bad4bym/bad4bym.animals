@@ -1,5 +1,5 @@
 {
- "cursor": 207,
+ "cursor": 244,
  "species": {
   "39": {
    "categories": [
@@ -261,7 +261,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 27
+   "offset": 38
   },
   "3751": {
    "categories": [
@@ -355,8 +355,11 @@
     "Category:Quality images of Podilymbus podiceps"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 38
+   "cont": {
+    "gcmcontinue": "file|504945442d42494c4c454420475245424520283236333035333939383236292e4a5047|63924051",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "4270": {
    "categories": [
@@ -872,7 +875,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 21
+   "offset": 27
   },
   "6921": {
    "categories": [
@@ -975,7 +978,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 16
+   "offset": 23
   },
   "6993": {
    "categories": [
@@ -989,7 +992,7 @@
     "Category:Bucephala albeola with other species",
     "Category:Quality images of Bucephala albeola"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -1040,7 +1043,7 @@
     "gcmcontinue": "file|47414e5320535445494754204155532054454943482e4a5047|765810",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 7
   },
   "7089": {
    "categories": [
@@ -1202,7 +1205,7 @@
     "Category:Garrulus glandarius hibernicus",
     "Category:Garrulus glandarius in flight"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -1363,7 +1366,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 15
+   "offset": 21
   },
   "9607": {
    "categories": [
@@ -1464,7 +1467,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 27
+   "offset": 47
   },
   "11901": {
    "categories": [
@@ -1511,7 +1514,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 42
+   "offset": 49
   },
   "12716": {
    "categories": [
@@ -1789,7 +1792,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 28
+   "offset": 35
   },
   "16447": {
    "categories": [
@@ -1798,7 +1801,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 31
+   "offset": 42
   },
   "17008": {
    "categories": [
@@ -2247,8 +2250,11 @@
     "Category:Videos of Mirounga angustirostris"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 45
+   "cont": {
+    "gcmcontinue": "file|454c455048414e54205345414c2028594f554e47204d414c4529204348494d4e455920524f434b205054205245594553204d4152494e20434120323031392d30332d31312031312d32372d303020283438323635313139323432292e4a5047|82943587",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "41733": {
    "categories": [
@@ -2637,7 +2643,7 @@
     "Category:Puma concolor tracks",
     "Category:Things named after Puma concolor"
    ],
-   "at": 3,
+   "at": 4,
    "cont": null,
    "offset": 0
   },
@@ -2684,7 +2690,7 @@
     "Category:Canis lupus tracks",
     "Category:Radio-collared Canis lupus"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -2784,7 +2790,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 25
+   "offset": 33
   },
   "42134": {
    "categories": [
@@ -2863,7 +2869,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 24
+   "offset": 33
   },
   "42166": {
    "categories": [
@@ -3056,9 +3062,9 @@
     "Category:Quality images of Connochaetes taurinus",
     "Category:Valued images of Connochaetes taurinus"
    ],
-   "at": 0,
+   "at": 1,
    "cont": null,
-   "offset": 41
+   "offset": 0
   },
   "42328": {
    "categories": [
@@ -3098,7 +3104,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 22
+   "offset": 31
   },
   "42347": {
    "categories": [
@@ -3114,7 +3120,7 @@
     "Category:Rupicapra rupicapra rupicapra",
     "Category:Rupicapra rupicapra tatrica"
    ],
-   "at": 2,
+   "at": 3,
    "cont": null,
    "offset": 0
   },
@@ -3175,7 +3181,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 29
+   "offset": 39
   },
   "42414": {
    "categories": [
@@ -3275,8 +3281,11 @@
     "Category:Quality images of Macropus fuliginosus"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 32
+   "cont": {
+    "gcmcontinue": "file|4d4143524f5055532046554c4947494e4f53555320283332353431333934393031292e4a5047|63747993",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "42888": {
    "categories": [
@@ -3550,7 +3559,7 @@
     "gcmcontinue": "file|4f43484f544f4e41205052494e434550532028414d45524943414e2050494b412920283135353431383634313339292e4a5047|39952683",
     "continue": "gcmcontinue||"
    },
-   "offset": 28
+   "offset": 47
   },
   "43236": {
    "categories": [
@@ -3676,8 +3685,11 @@
     "Category:Quality images of Alouatta palliata"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 39
+   "cont": {
+    "gcmcontinue": "file|4d414e544c454420484f574c4552204d4f4e4b45592052494f20544152434f4c455320332e32392e32342044534320383435352d544f50415a2d4641434541492d44454e4f4953455241572d5348415250454e2e4a5047|148211573",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "43450": {
    "categories": [
@@ -4044,10 +4056,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|434c494d42494e4720283134343833313035333633292e4a5047|80225270",
+    "gcmcontinue": "file|e8b5a4e885b9e69dbee9bca0205245442d42454c4c494544205452454520535155495252454c202d2050414e4f52414d494f2e4a5047|57345498",
     "continue": "gcmcontinue||"
    },
-   "offset": 38
+   "offset": 0
   },
   "46001": {
    "categories": [
@@ -4291,12 +4303,9 @@
     "Category:Bradypus variegatus in Costa Rica",
     "Category:Quality images of Bradypus variegatus"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|42524f574e2d5448524f4154454420534c4f544820284252414459505553205641524945474154555329202839333730313139363833292e4a5047|46852778",
-    "continue": "gcmcontinue||"
-   },
-   "offset": 40
+   "at": 1,
+   "cont": null,
+   "offset": 0
   },
   "47101": {
    "categories": [
@@ -4357,7 +4366,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 27
+   "offset": 37
   },
   "72486": {
    "categories": [
@@ -4379,7 +4388,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 0
+   "offset": 12
   },
   "73222": {
    "categories": [
@@ -4639,7 +4648,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 27
+   "offset": 33
   },
   "144594": {
    "categories": [
@@ -5028,7 +5037,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 30
+   "offset": 37
   },
   "411086": {
    "categories": [
@@ -5048,7 +5057,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 37
+   "offset": 49
   },
   "472766": {
    "categories": [
@@ -5293,7 +5302,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 20
+   "offset": 26
   },
   "1369296": {
    "categories": [
@@ -5303,7 +5312,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 29
+   "offset": 39
   },
   "1431273": {
    "categories": [
@@ -5339,8 +5348,11 @@
     "Category:Quality images of Notamacropus rufogriseus"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 41
+   "cont": {
+    "gcmcontinue": "file|4c41474f53205a4f4f2c20504f52545547414c20283230303833373336323934292e4a5047|42653022",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "1454382": {
    "categories": [
@@ -5390,7 +5402,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 24
+   "offset": 37
   },
   "1510574": {
    "categories": [
