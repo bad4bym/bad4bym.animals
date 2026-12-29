@@ -1,5 +1,5 @@
 {
- "cursor": 235,
+ "cursor": 244,
  "species": {
   "39": {
    "categories": [
@@ -923,7 +923,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 34
+   "offset": 44
   },
   "6921": {
    "categories": [
@@ -1100,7 +1100,7 @@
     "gcmcontinue": "file|47414e5320535445494754204155532054454943482e4a5047|765810",
     "continue": "gcmcontinue||"
    },
-   "offset": 15
+   "offset": 26
   },
   "7089": {
    "categories": [
@@ -2365,7 +2365,7 @@
     "gcmcontinue": "file|454c455048414e54205345414c2028594f554e47204d414c4529204348494d4e455920524f434b205054205245594553204d4152494e20434120323031392d30332d31312031312d32372d303020283438323635313139323432292e4a5047|82943587",
     "continue": "gcmcontinue||"
    },
-   "offset": 8
+   "offset": 29
   },
   "41733": {
    "categories": [
@@ -2803,7 +2803,7 @@
    ],
    "at": 2,
    "cont": null,
-   "offset": 9
+   "offset": 19
   },
   "42051": {
    "categories": [
@@ -3232,8 +3232,11 @@
     "Category:Valued images of Tragelaphus strepsiceros"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 41
+   "cont": {
+    "gcmcontinue": "file|47524541544552204b554455202854524147454c415048555320535452455053494345524f5329204d414c45202e2e2e202d2035343138383435363939392e4a5047|164997376",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "42347": {
    "categories": [
@@ -4180,7 +4183,7 @@
     "Category:Callosciurus erythraeus in zoos",
     "Category:Callosciurus erythraeus thaiwanensis"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -4514,7 +4517,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 19
+   "offset": 27
   },
   "73222": {
    "categories": [
@@ -5491,8 +5494,11 @@
     "Category:Quality images of Cebus imitator"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 48
+   "cont": {
+    "gcmcontinue": "file|57484954452046414345204d4f4e4b45592041542050414c4f2056455244452e4a5047|74006488",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "1431273": {
    "categories": [
