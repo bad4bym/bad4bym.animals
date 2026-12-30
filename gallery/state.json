@@ -1,5 +1,5 @@
 {
- "cursor": 78,
+ "cursor": 131,
  "species": {
   "39": {
    "categories": [
@@ -38,7 +38,7 @@
     "gcmcontinue": "file|414d45524943414e20434f4f54202846554c49434120414d45524943414e412920283534353534313838343333292e4a5047|170191291",
     "continue": "gcmcontinue||"
    },
-   "offset": 7
+   "offset": 16
   },
   "482": {
    "categories": [
@@ -69,7 +69,7 @@
     "gcmcontinue": "file|455552415349414e20434f4f5420283734373338292e4a5047|178917245",
     "continue": "gcmcontinue||"
    },
-   "offset": 12
+   "offset": 21
   },
   "882": {
    "categories": [
@@ -105,10 +105,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|44494e444f4e2053415556414745202d20323032362d30352d3130202d2030342e4a5047|191741469",
+    "gcmcontinue": "file|4d454c4541475249532047414c4c4f5041564f2028323131393331363133292e4a5047|83561269",
     "continue": "gcmcontinue||"
    },
-   "offset": 49
+   "offset": 0
   },
   "1204": {
    "categories": [
@@ -249,7 +249,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 40
+   "offset": 48
   },
   "3454": {
    "categories": [
@@ -417,7 +417,7 @@
     "gcmcontinue": "file|4c4152474520434f524d4f52414e542053495454494e4720494e2054524545202d2044504c41202d2042384534443932423935443536353335353335424346454336454233333730342e4a5047|116330019",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 13
   },
   "4328": {
    "categories": [
@@ -482,8 +482,11 @@
     "Category:Videos of Larus delawarensis"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 44
+   "cont": {
+    "gcmcontinue": "file|32303236313132312052494e472042494c4c45442047554c4c204245415645522042524f4f4b204f50454e20535041434520504430393238322e4a5047|203931081",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "4665": {
    "categories": [
@@ -601,7 +604,7 @@
     "gcmcontinue": "file|45475245545441205448554c41204454202d4a4d20504f525420524f59414c2d20313031302028372920283230383634353339343831292e4a5047|126802860",
     "continue": "gcmcontinue||"
    },
-   "offset": 6
+   "offset": 20
   },
   "4943": {
    "categories": [
@@ -722,7 +725,7 @@
     "gcmcontinue": "file|424c41434b2d43524f574e4544204e49474854204845524f4e2052494c45592753204c4f434b20352e32342e32352044534320303536382d544f50415a2d52415744454e4f4953452e4a5047|166102826",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 7
   },
   "5020": {
    "categories": [
@@ -782,7 +785,7 @@
     "gcmcontinue": "file|4841574b2028343830323430343838292e4a5047|88268957",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 9
   },
   "5212": {
    "categories": [
@@ -961,7 +964,7 @@
     "gcmcontinue": "file|4359474e5553204f4c4f522e303034202d2043554c4c455245444f2e4a5047|93952903",
     "continue": "gcmcontinue||"
    },
-   "offset": 7
+   "offset": 16
   },
   "6930": {
    "categories": [
@@ -1240,7 +1243,7 @@
     "gcmcontinue": "file|434f52565553204252414348595248594e43484f5320352e4a5047|9049458",
     "continue": "gcmcontinue||"
    },
-   "offset": 9
+   "offset": 28
   },
   "8088": {
    "categories": [
@@ -1308,8 +1311,11 @@
     "Category:Videos of Cyanocitta cristata"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 43
+   "cont": {
+    "gcmcontinue": "file|424c5545204a415920283530303033333739313932292e4a5047|129317919",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "9083": {
    "categories": [
@@ -1453,8 +1459,11 @@
     "Category:Quiscalus mexicanus by country"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 48
+   "cont": {
+    "gcmcontinue": "file|47524541542d5441494c454420475241434b4c452045535445524f204c4c414e4f204752414e444520535020332e32342e32352044534320343534342d544f50415a2d52415744454e4f4953452e4a5047|163341565",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "9744": {
    "categories": [
@@ -1511,7 +1520,7 @@
     "gcmcontinue": "file|4255434846494e4b202831362920283334383838373534393231292e4a5047|74456119",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 7
   },
   "10094": {
    "categories": [
@@ -1586,7 +1595,7 @@
     "gcmcontinue": "file|4241524e205357414c4c4f572028484952554e444f20525553544943412920283533393236333633373434292e4a5047|153580260",
     "continue": "gcmcontinue||"
    },
-   "offset": 19
+   "offset": 25
   },
   "12707": {
    "categories": [
@@ -1639,8 +1648,11 @@
     "Category:Turdus merula syriacus"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 45
+   "cont": {
+    "gcmcontinue": "file|424c41434b42495244205741544348494e47204f555420464f522053504152524f574841574b5320283431373631363930323130292e4a5047|73440997",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "12727": {
    "categories": [
@@ -1752,7 +1764,7 @@
     "gcmcontinue": "file|494d4720323638372046494c54455245442e4a5047|2692292",
     "continue": "gcmcontinue||"
    },
-   "offset": 11
+   "offset": 20
   },
   "13851": {
    "categories": [
@@ -1887,8 +1899,11 @@
     "Category:Videos of Mimus polyglottos"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 44
+   "cont": {
+    "gcmcontinue": "file|42495244204f4e20412057495245202833373135313838333434292e4a5047|26892194",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "14995": {
    "categories": [
@@ -2212,7 +2227,7 @@
     "gcmcontinue": "file|424c41434b204245415220414c4c494741544f52205249564552204e57522031302e342e32342044534320393836392d544f50415a2d52415744454e4f4953452e4a5047|153745614",
     "continue": "gcmcontinue||"
    },
-   "offset": 9
+   "offset": 21
   },
   "41641": {
    "categories": [
@@ -2353,12 +2368,9 @@
     "Category:Valued images of Phoca vitulina",
     "Category:Videos of Phoca vitulina"
    ],
-   "at": 2,
-   "cont": {
-    "gcmcontinue": "file|4e4f5257414c4b20415155415249554d20484152424f52205345414c202d2d205347542e20522e4b2e20424c55452e4a5047|10899298",
-    "continue": "gcmcontinue||"
-   },
-   "offset": 14
+   "at": 3,
+   "cont": null,
+   "offset": 0
   },
   "41728": {
    "categories": [
@@ -2599,7 +2611,7 @@
     "gcmcontinue": "file|534b554e4b53202d20464c49434b52202d20475245475448454255534b4552202832292e4a5047|55620216",
     "continue": "gcmcontinue||"
    },
-   "offset": 24
+   "offset": 32
   },
   "41886": {
    "categories": [
@@ -2746,7 +2758,7 @@
    ],
    "at": 5,
    "cont": null,
-   "offset": 0
+   "offset": 11
   },
   "42007": {
    "categories": [
@@ -2826,7 +2838,7 @@
     "Category:Canis latrans tracks",
     "Category:Videos of Canis latrans"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -2836,9 +2848,9 @@
     "Category:Vulpes zerda heads",
     "Category:Vulpes zerda in captivity"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
-   "offset": 19
+   "offset": 0
   },
   "42069": {
    "categories": [
@@ -2865,7 +2877,7 @@
    ],
    "at": 3,
    "cont": null,
-   "offset": 0
+   "offset": 13
   },
   "42076": {
    "categories": [
@@ -2940,7 +2952,7 @@
     "gcmcontinue": "file|4e4547203133373434204b41554445524e203f2052c3845620454c4c45522056494c445356494e2049204255534b454e2042494c4420323137343620312e204d4144414741534b4152202d20534d564b202d203032313734362e544946|67625060",
     "continue": "gcmcontinue||"
    },
-   "offset": 23
+   "offset": 38
   },
   "42149": {
    "categories": [
@@ -3039,7 +3051,7 @@
    ],
    "at": 1,
    "cont": null,
-   "offset": 40
+   "offset": 48
   },
   "42187": {
    "categories": [
@@ -3118,7 +3130,7 @@
     "gcmcontinue": "file|4d554c45204445455220283333343333383532313332292e4a5047|162328231",
     "continue": "gcmcontinue||"
    },
-   "offset": 10
+   "offset": 21
   },
   "42223": {
    "categories": [
@@ -3385,10 +3397,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|46414c534520434150452057494c444c49464520283132363537303439303633292e4a5047|49021343",
+    "gcmcontinue": "file|5448452048554e54455220414e4420544845205452415050455220494e204e4f52544820414d45524943413b204f522c20524f4d414e54494320414456454e545552455320494e204649454c4420414e4420464f524553542e2046524f4d20544845204652454e4348204f462042c3894ec389444943542052c389564f494c2028313837352920283134373437373933313934292e4a5047|44242933",
     "continue": "gcmcontinue||"
    },
-   "offset": 47
+   "offset": 0
   },
   "42775": {
    "categories": [
@@ -3514,11 +3526,8 @@
     "Category:Quality images of Vombatus ursinus",
     "Category:Vombatus ursinus in zoos"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|574f4d4241542028564f4d424154555320555253494e55532920504f4f2e4a5047|79525346",
-    "continue": "gcmcontinue||"
-   },
+   "at": 1,
+   "cont": null,
    "offset": 0
   },
   "43042": {
@@ -3602,7 +3611,7 @@
     "gcmcontinue": "file|4541535445524e20434f54544f4e5441494c202853594c56494c4147555320464c4f524944414e555329202d204755454c50482e4a5047|35969886",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 21
   },
   "43112": {
    "categories": [
@@ -3622,7 +3631,7 @@
     "gcmcontinue": "file|44455345525420434f54544f4e5441494c2c2053594c56494c414755532041554455424f4e494920283332323439313831323035292e4a5047|162337568",
     "continue": "gcmcontinue||"
    },
-   "offset": 14
+   "offset": 24
   },
   "43128": {
    "categories": [
@@ -3687,10 +3696,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|4f525943544f4c414755532043554e4943554c55532030382e32303236202838292e4a5047|198023884",
+    "gcmcontinue": "file|57494c444b414e494e4348454e20494e20444552204142454e4444c3844d4d4552554e472e4a5047|15392327",
     "continue": "gcmcontinue||"
    },
-   "offset": 32
+   "offset": 0
   },
   "43188": {
    "categories": [
@@ -3935,7 +3944,7 @@
    ],
    "at": 0,
    "cont": null,
-   "offset": 41
+   "offset": 49
   },
   "43617": {
    "categories": [
@@ -4068,7 +4077,7 @@
     "gcmcontinue": "file|42454156455220464f4e542048494c4c20352e31372e31392044534320303235372e4a5047|151879734",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 19
   },
   "43997": {
    "categories": [
@@ -4159,7 +4168,7 @@
     "Category:Ondatra zibethicus lodges",
     "Category:Videos of Ondatra zibethicus"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -4225,7 +4234,7 @@
     "gcmcontinue": "file|534349555255532056554c4741524953202d2054484f4e4143202d20323032332d30372d3233202d20494e504e204f425320383133323137202d203230323330373233203135343332302e4a5047|204848997",
     "continue": "gcmcontinue||"
    },
-   "offset": 7
+   "offset": 20
   },
   "46017": {
    "categories": [
@@ -4248,7 +4257,7 @@
     "gcmcontinue": "file|4541535445524e204752455920535155495252454c2c20323032332d30342d3235202d20312e4a5047|139656996",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 16
   },
   "46020": {
    "categories": [
@@ -4264,7 +4273,7 @@
     "gcmcontinue": "file|464f5820535155495252454c20283533383332333639323831292e4a5047|162705254",
     "continue": "gcmcontinue||"
    },
-   "offset": 35
+   "offset": 45
   },
   "46023": {
    "categories": [
@@ -4330,10 +4339,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|43555445204c4954544c452047524f554e44484f4720474956494e4720555320412053485920474c414e4345202838393931343234343938292e4a5047|114014268",
+    "gcmcontinue": "file|47524f554e44484f47202839363030303130303532292e4a5047|45093338",
     "continue": "gcmcontinue||"
    },
-   "offset": 40
+   "offset": 0
   },
   "46179": {
    "categories": [
@@ -4368,7 +4377,7 @@
     "gcmcontinue": "file|434c4f55442042415920434849504d554e4b2c20434c4f55442042415920283134373438363030353230292e4a5047|70205745",
     "continue": "gcmcontinue||"
    },
-   "offset": 13
+   "offset": 27
   },
   "46255": {
    "categories": [
@@ -4402,7 +4411,7 @@
     "gcmcontinue": "file|504f4f52204c4954544c45205041544348455320545259494e4720544f2053544159205741524d20283331323635313131373534292e4a5047|142370298",
     "continue": "gcmcontinue||"
    },
-   "offset": 16
+   "offset": 29
   },
   "46316": {
    "categories": [
@@ -4669,8 +4678,11 @@
     "Category:Videos of Pandion haliaetus"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 45
+   "cont": {
+    "gcmcontinue": "file|45444954204f53505245592053574545545741544552205745544c414e4453205041524b20342e2031372e31392044534320303032332e4a5047|148982484",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "118552": {
    "categories": [
@@ -4773,7 +4785,7 @@
     "gcmcontinue": "file|424c41434b2d4845414445442047554c4c20284348524f49434f43455048414c5553205249444942554e44555329202d2042c38652554d2c204e4f5257415920323032312d30372d31392e4a5047|116184834",
     "continue": "gcmcontinue||"
    },
-   "offset": 12
+   "offset": 22
   },
   "144514": {
    "categories": [
@@ -4906,8 +4918,11 @@
     "Category:Setophaga coronata of Seedskadee National Wildlife Refuge"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 46
+   "cont": {
+    "gcmcontinue": "file|44454e44524f49434120434f524f4e41544120504a432e4a5047|11537942",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "145308": {
    "categories": [
@@ -4940,7 +4955,7 @@
     "gcmcontinue": "file|414d45524943414e20474f4c4446494e434820283235373038393138373834292e4a5047|74468463",
     "continue": "gcmcontinue||"
    },
-   "offset": 20
+   "offset": 30
   },
   "148030": {
    "categories": [
@@ -4982,7 +4997,7 @@
     "gcmcontinue": "file|43414c49464f524e49412047524f554e4420535155495252454c20415420504f494e542043414252494c4c4f204c494748542053544154494f4e20535441544520484953544f524943205041524b202d204155475553542032303232202d20534152414820535449455243482030312e4a5047|121846886",
     "continue": "gcmcontinue||"
    },
-   "offset": 17
+   "offset": 28
   },
   "180008": {
    "categories": [
@@ -5089,7 +5104,7 @@
     "gcmcontinue": "file|4453432028323039303339373239292e4a504547|71672967",
     "continue": "gcmcontinue||"
    },
-   "offset": 8
+   "offset": 15
   },
   "204113": {
    "categories": [
@@ -5133,8 +5148,11 @@
     "Category:Quality images of Cervus canadensis"
    ],
    "at": 1,
-   "cont": null,
-   "offset": 47
+   "cont": {
+    "gcmcontinue": "file|5741504954492c2059454c4c4f5753544f4e45204e4154494f4e414c205041524b20283131393537343434313033292e4a5047|93170653",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "204472": {
    "categories": [
@@ -5373,7 +5391,7 @@
     "gcmcontinue": "file|323032352d30332d31332050414c4d4552205041524b2053554e52495345202d203131342e4a5047|162386031",
     "continue": "gcmcontinue||"
    },
-   "offset": 19
+   "offset": 35
   },
   "851014": {
    "categories": [
@@ -5441,7 +5459,7 @@
     "gcmcontinue": "file|4d4147504945203030312e4a5047|37717240",
     "continue": "gcmcontinue||"
    },
-   "offset": 7
+   "offset": 22
   },
   "1210966": {
    "categories": [
@@ -5575,7 +5593,7 @@
     "gcmcontinue": "file|444f55424c45204352455354454420434f524d4f52414e5420574954482041204649534820283532363133353037373436292e4a5047|134578383",
     "continue": "gcmcontinue||"
    },
-   "offset": 20
+   "offset": 27
   },
   "1472419": {
    "categories": [
