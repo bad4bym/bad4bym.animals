@@ -1,5 +1,5 @@
 {
- "cursor": 239,
+ "cursor": 244,
  "species": {
   "39": {
    "categories": [
@@ -943,8 +943,11 @@
     "Category:Quality images of Archilochus colubris"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 44
+   "cont": {
+    "gcmcontinue": "file|44534320323537302d544f50415a2d44454e4f4953455241572d5348415250454e2e4a5047|133201480",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "6921": {
    "categories": [
@@ -3284,7 +3287,7 @@
     "gcmcontinue": "file|47524541544552204b554455202854524147454c415048555320535452455053494345524f5329204d414c45202e2e2e202d2035343138383435363939392e4a5047|164997376",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 6
   },
   "42347": {
    "categories": [
@@ -4225,7 +4228,7 @@
     "Category:Callosciurus erythraeus in zoos",
     "Category:Callosciurus erythraeus thaiwanensis"
    ],
-   "at": 2,
+   "at": 3,
    "cont": null,
    "offset": 0
   },
@@ -5546,7 +5549,7 @@
     "gcmcontinue": "file|57484954452046414345204d4f4e4b45592041542050414c4f2056455244452e4a5047|74006488",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 15
   },
   "1431273": {
    "categories": [
