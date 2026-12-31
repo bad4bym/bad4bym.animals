@@ -1,5 +1,5 @@
 {
- "cursor": 23,
+ "cursor": 71,
  "species": {
   "39": {
    "categories": [
@@ -135,7 +135,7 @@
     "gcmcontinue": "file|494e4449414e20504541464f574c20285041564f2043524953544154555329204e45415220484f44414c205720494d4720363335362e4a5047|6501596",
     "continue": "gcmcontinue||"
    },
-   "offset": 30
+   "offset": 36
   },
   "2548": {
    "categories": [
@@ -154,7 +154,7 @@
     "gcmcontinue": "file|42454c544544204b494e4746495348455220284d414c45202d2046454d414c452043414d452042592041204645572044415953204541524c494552292e4a5047|130249329",
     "continue": "gcmcontinue||"
    },
-   "offset": 28
+   "offset": 36
   },
   "2599": {
    "categories": [
@@ -226,7 +226,7 @@
     "Category:Columba livia in flight",
     "Category:Columba livia nests"
    ],
-   "at": 5,
+   "at": 6,
    "cont": null,
    "offset": 0
   },
@@ -272,7 +272,7 @@
     "gcmcontinue": "file|323032352d30352d32332050414c4d4552205041524b2057494c44464c4f57455253204249524453202d203232362e4a5047|167184490",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 20
   },
   "3460": {
    "categories": [
@@ -322,10 +322,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|4d414744414c454e412049534c414e442050454e4755494e53203132203539203039203234303030302e4a504547|157718422",
+    "gcmcontinue": "file|4d4147454c4c414e49432050454e4755494e2042524159494e47202834333133313530393034292e4a5047|34650473",
     "continue": "gcmcontinue||"
    },
-   "offset": 36
+   "offset": 0
   },
   "3820": {
    "categories": [
@@ -697,7 +697,7 @@
     "gcmcontinue": "file|323032343036303120475245415420424c5545204845524f4e20574554484552534649454c4420434f56452050443230383237352e4a5047|149193259",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 15
   },
   "4981": {
    "categories": [
@@ -830,7 +830,7 @@
     "gcmcontinue": "file|425554454f204a414d414943454e534953202d204a4f4e415448414e20454953454e202d203435363133383336392e4a504547|201881237",
     "continue": "gcmcontinue||"
    },
-   "offset": 22
+   "offset": 28
   },
   "5268": {
    "categories": [
@@ -888,10 +888,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|42414c44204541474c4520283434353831333334383130292e4a5047|159899134",
+    "gcmcontinue": "file|42414c44204541474c45202838343432363134373831292e4a5047|37126678",
     "continue": "gcmcontinue||"
    },
-   "offset": 37
+   "offset": 0
   },
   "5479": {
    "categories": [
@@ -906,7 +906,7 @@
     "Category:Tockus leucomelas with other species",
     "Category:Tockus leucomelas with prey"
    ],
-   "at": 2,
+   "at": 3,
    "cont": null,
    "offset": 0
   },
@@ -1015,7 +1015,7 @@
     "gcmcontinue": "file|3230323430363134204d414c4c4152442048454e20414e44204455434b4c494e475320574554484552534649454c4420434f56452050443230303632322e4a5047|149607575",
     "continue": "gcmcontinue||"
    },
-   "offset": 20
+   "offset": 27
   },
   "6937": {
    "categories": [
@@ -1163,7 +1163,7 @@
     "gcmcontinue": "file|33442d4d4f44454c2045494e4552204b414e41444147414e532032303235303630382e53544c|167097157",
     "continue": "gcmcontinue||"
    },
-   "offset": 20
+   "offset": 44
   },
   "7107": {
    "categories": [
@@ -1363,7 +1363,7 @@
    ],
    "at": 3,
    "cont": null,
-   "offset": 19
+   "offset": 29
   },
   "9100": {
    "categories": [
@@ -1515,7 +1515,7 @@
     "gcmcontinue": "file|5245442d57494e47454420424c41434b4249524420283236313638303830353131292e4a5047|162769766",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 19
   },
   "10070": {
    "categories": [
@@ -1705,7 +1705,7 @@
     "gcmcontinue": "file|323032353034313020414d45524943414e20524f42494e20534f555448204d4541444f575320504432303437393820312e4a5047|164727785",
     "continue": "gcmcontinue||"
    },
-   "offset": 30
+   "offset": 39
   },
   "12942": {
    "categories": [
@@ -1852,7 +1852,7 @@
     "gcmcontinue": "file|484f5553452053504152524f57202850415353455220444f4d4553544943555329202d2042c38652554d2c204e4f5257415920323032312d30372d31392e4a5047|116184842",
     "continue": "gcmcontinue||"
    },
-   "offset": 9
+   "offset": 18
   },
   "14801": {
    "categories": [
@@ -1906,7 +1906,7 @@
     "gcmcontinue": "file|45544f55524e4541552053414e534f4e4e4554202d30312e4a5047|27080466",
     "continue": "gcmcontinue||"
    },
-   "offset": 7
+   "offset": 16
   },
   "14886": {
    "categories": [
@@ -2066,7 +2066,7 @@
    ],
    "at": 3,
    "cont": null,
-   "offset": 0
+   "offset": 6
   },
   "19018": {
    "categories": [
@@ -2117,7 +2117,7 @@
    ],
    "at": 2,
    "cont": null,
-   "offset": 37
+   "offset": 49
   },
   "20445": {
    "categories": [
@@ -2133,7 +2133,7 @@
     "Category:Tyto alba nests",
     "Category:Videos of Tyto alba"
    ],
-   "at": 2,
+   "at": 3,
    "cont": null,
    "offset": 0
   },
@@ -2197,7 +2197,10 @@
     "Category:Orcinus orca x Carcharodon carcharias"
    ],
    "at": 2,
-   "cont": null,
+   "cont": {
+    "gcmcontinue": "file|4f5243494e5553204f5243412053484f5720494e204b414d4f474157412053454120574f524c442e4a5047|6709636",
+    "continue": "gcmcontinue||"
+   },
    "offset": 0
   },
   "41526": {
@@ -2220,11 +2223,8 @@
     "Category:Quality images of Megaptera novaeangliae",
     "Category:Videos of Megaptera novaeangliae"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|5748414c455347554159414249544f532030362e4a5047|30464451",
-    "continue": "gcmcontinue||"
-   },
+   "at": 1,
+   "cont": null,
    "offset": 0
   },
   "41638": {
@@ -2323,7 +2323,7 @@
     "gcmcontinue": "file|4d414d4d414c20545241434b53202d204c4f4e4720504f494e542c204f4e544152494f2e4a5047|74533320",
     "continue": "gcmcontinue||"
    },
-   "offset": 16
+   "offset": 25
   },
   "41670": {
    "categories": [
@@ -2549,11 +2549,8 @@
     "Category:Lontra canadensis fishing",
     "Category:Lontra canadensis of Seedskadee National Wildlife Refuge"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|534f5554484541535445524e205249564552204f54544552202836373031333233343733292e4a5047|31315965",
-    "continue": "gcmcontinue||"
-   },
+   "at": 1,
+   "cont": null,
    "offset": 0
   },
   "41789": {
@@ -2692,7 +2689,7 @@
    ],
    "at": 4,
    "cont": null,
-   "offset": 0
+   "offset": 36
   },
   "41964": {
    "categories": [
@@ -2718,7 +2715,7 @@
     "gcmcontinue": "file|4c494f4e204355422057495448204d4f54484552202832343035343632393536292e4a5047|112428953",
     "continue": "gcmcontinue||"
    },
-   "offset": 14
+   "offset": 20
   },
   "41967": {
    "categories": [
@@ -2742,7 +2739,7 @@
     "gcmcontinue": "file|535745455420534d454c4c204f46205445525249544f5259204259204e414741524a554e2e4a5047|131680473",
     "continue": "gcmcontinue||"
    },
-   "offset": 37
+   "offset": 47
   },
   "41970": {
    "categories": [
@@ -2760,7 +2757,7 @@
     "Category:Quality images of Panthera onca",
     "Category:Videos of Panthera onca"
    ],
-   "at": 3,
+   "at": 4,
    "cont": null,
    "offset": 0
   },
@@ -3006,10 +3003,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|474952414646452c204e4149524f4249204e4154494f4e414c205041524b2c204b454e594120283136383930292e4a5047|172691943",
+    "gcmcontinue": "file|524953494e4720535441522043415645202243415645204f4620424f4e4553222050414e454c2041204d4f5448455220414e44204a5556454e494c452047495241464645532c20534f555448204146524943412e4a5047|142368835",
     "continue": "gcmcontinue||"
    },
-   "offset": 44
+   "offset": 0
   },
   "42161": {
    "categories": [
@@ -3169,10 +3166,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|4f444f434f494c4555532056495247494e49414e555320434c4f5345204255434b20494e205348454e414e444f4148204e4154494f4e414c205041524b2e4a5047|179639663",
+    "gcmcontinue": "file|57484954452d5441494c4544204445455220283533363338383937363032292e4a5047|162716196",
     "continue": "gcmcontinue||"
    },
-   "offset": 47
+   "offset": 0
   },
   "42240": {
    "categories": [
@@ -3539,10 +3536,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|4b4f414c4120414e44204a4f45592d4d41515541524945204649454c44532030372e4a5047|200119100",
+    "gcmcontinue": "file|4b4f414c4120414e44204a4f45592d4d41515541524945204649454c445320564f4c322030392e4a5047|200119603",
     "continue": "gcmcontinue||"
    },
-   "offset": 45
+   "offset": 0
   },
   "43009": {
    "categories": [
@@ -3925,10 +3922,10 @@
    ],
    "at": 0,
    "cont": {
-    "gcmcontinue": "file|4541535445524e204348494d50414e5a454520424142592e4a5047|38735124",
+    "gcmcontinue": "file|50414e2054524f474c4f44595445532028544158494445524d494544292041542047c3965445424f524753204e41545552484953544f5249534b41204d555345554d20333334352e4a5047|84932820",
     "continue": "gcmcontinue||"
    },
-   "offset": 43
+   "offset": 0
   },
   "43580": {
    "categories": [
@@ -3941,9 +3938,9 @@
     "Category:Side views of Gorilla gorilla",
     "Category:Videos of Gorilla gorilla"
    ],
-   "at": 3,
+   "at": 4,
    "cont": null,
-   "offset": 43
+   "offset": 0
   },
   "43582": {
    "categories": [
@@ -3954,12 +3951,9 @@
     "Category:Pongo pygmaeus pygmaeus",
     "Category:Pongo pygmaeus wurmbii"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|424f524e45414e204f52414e475554414e2028504f4e474f205059474d41455553292e5745424d|41181004",
-    "continue": "gcmcontinue||"
-   },
-   "offset": 46
+   "at": 1,
+   "cont": null,
+   "offset": 0
   },
   "43615": {
    "categories": [
@@ -3988,7 +3982,7 @@
     "gcmcontinue": "file|4c454d555220283236373632363730393137292e4a5047|68687335",
     "continue": "gcmcontinue||"
    },
-   "offset": 18
+   "offset": 28
   },
   "43694": {
    "categories": [
@@ -4017,7 +4011,7 @@
     "gcmcontinue": "file|42415448494e472042554c4c2e4a5047|178784181",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 8
   },
   "43697": {
    "categories": [
@@ -4327,7 +4321,7 @@
     "gcmcontinue": "file|4d41524d4f544120454e204f52444553412c204855455343412e4a5047|113739259",
     "continue": "gcmcontinue||"
    },
-   "offset": 12
+   "offset": 37
   },
   "46086": {
    "categories": [
@@ -4573,7 +4567,7 @@
     "gcmcontinue": "file|464c454d494e474f2041542046495348494e472e4a5047|59806095",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 10
   },
   "74442": {
    "categories": [
@@ -4590,7 +4584,7 @@
     "gcmcontinue": "file|43415049564152414954415055412e4a5047|59725540",
     "continue": "gcmcontinue||"
    },
-   "offset": 24
+   "offset": 39
   },
   "74831": {
    "categories": [
@@ -4609,7 +4603,7 @@
     "Category:Quality images of Panthera uncia",
     "Category:Videos of Panthera uncia"
    ],
-   "at": 4,
+   "at": 5,
    "cont": null,
    "offset": 0
   },
@@ -4731,7 +4725,7 @@
     "gcmcontinue": "file|454d204453432034313232202835363239373734333739292e4a5047|31879443",
     "continue": "gcmcontinue||"
    },
-   "offset": 21
+   "offset": 29
   },
   "123070": {
    "categories": [
@@ -4771,7 +4765,7 @@
     "gcmcontinue": "file|474152c387412d4252414e43412d4752414e44452d415041204d4152494e484120444f204c49544f52414c2043454e54524f2d524943464f544f5328303031292e4a5047|196711348",
     "continue": "gcmcontinue||"
    },
-   "offset": 36
+   "offset": 45
   },
   "144510": {
    "categories": [
@@ -5064,7 +5058,7 @@
     "gcmcontinue": "file|434152504f4441435553204d45584943414e5553202d414c5649534f204d4152494e4120434f554e5459205041524b2c2043414c49464f524e49412c205553412d382e4a5047|10632842",
     "continue": "gcmcontinue||"
    },
-   "offset": 7
+   "offset": 13
   },
   "201282": {
    "categories": [
@@ -5627,7 +5621,7 @@
     "gcmcontinue": "file|50455441555255532042524556494345505320315a5a2e4a5047|63144906",
     "continue": "gcmcontinue||"
    },
-   "offset": 15
+   "offset": 33
   },
   "1510571": {
    "categories": [
