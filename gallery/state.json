@@ -1,5 +1,5 @@
 {
- "cursor": 71,
+ "cursor": 92,
  "species": {
   "39": {
    "categories": [
@@ -542,7 +542,7 @@
     "gcmcontinue": "file|5448452046414345204f46204445415448202d20464c49434b52202d2047554e4e2053484f54532e4a5047|130606294",
     "continue": "gcmcontinue||"
    },
-   "offset": 16
+   "offset": 24
   },
   "4765": {
    "categories": [
@@ -667,7 +667,7 @@
     "gcmcontinue": "file|4752415552454948455220494d205343484c4f53535041524b204e594d5048454e425552472e4a5047|131399666",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 10
   },
   "4956": {
    "categories": [
@@ -1386,7 +1386,7 @@
     "gcmcontinue": "file|41363330363335392d323820283439393431313037353231292e4a5047|154048493",
     "continue": "gcmcontinue||"
    },
-   "offset": 10
+   "offset": 17
   },
   "9135": {
    "categories": [
@@ -1574,7 +1574,7 @@
     "gcmcontinue": "file|4441524b2d45594544204a554e434f20283330363832383834313337292e4a5047|75257239",
     "continue": "gcmcontinue||"
    },
-   "offset": 16
+   "offset": 23
   },
   "10373": {
    "categories": [
@@ -1622,7 +1622,7 @@
     "gcmcontinue": "file|4241524e205357414c4c4f572028484952554e444f20525553544943412920283533393236333633373434292e4a5047|153580260",
     "continue": "gcmcontinue||"
    },
-   "offset": 25
+   "offset": 31
   },
   "12707": {
    "categories": [
@@ -1679,7 +1679,7 @@
     "gcmcontinue": "file|424c41434b42495244205741544348494e47204f555420464f522053504152524f574841574b5320283431373631363930323130292e4a5047|73440997",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 7
   },
   "12727": {
    "categories": [
@@ -1930,7 +1930,7 @@
     "gcmcontinue": "file|42495244204f4e20412057495245202833373135313838333434292e4a5047|26892194",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 7
   },
   "14995": {
    "categories": [
@@ -2181,7 +2181,7 @@
    ],
    "at": 2,
    "cont": null,
-   "offset": 0
+   "offset": 43
   },
   "41521": {
    "categories": [
@@ -2269,12 +2269,9 @@
     "Category:Ursus arctos with other species",
     "Category:Videos of Ursus arctos"
    ],
-   "at": 0,
-   "cont": {
-    "gcmcontinue": "file|54574f2042524f574e2042454152532057414c4b20414c4f4e4720544845205741544552275320454447452e202844354534414635392d314444382d423731422d304231312d363443423144303545433534292e4a5047|148370152",
-    "continue": "gcmcontinue||"
-   },
-   "offset": 16
+   "at": 1,
+   "cont": null,
+   "offset": 0
   },
   "41653": {
    "categories": [
@@ -2868,7 +2865,7 @@
    ],
    "at": 2,
    "cont": null,
-   "offset": 0
+   "offset": 11
   },
   "42069": {
    "categories": [
@@ -2895,7 +2892,7 @@
    ],
    "at": 3,
    "cont": null,
-   "offset": 13
+   "offset": 26
   },
   "42076": {
    "categories": [
@@ -3145,7 +3142,7 @@
     "gcmcontinue": "file|4d554c45204445455220283333343333383532313332292e4a5047|162328231",
     "continue": "gcmcontinue||"
    },
-   "offset": 21
+   "offset": 31
   },
   "42223": {
    "categories": [
@@ -3508,7 +3505,7 @@
     "gcmcontinue": "file|524f54544e455354202e4a5047|105708962",
     "continue": "gcmcontinue||"
    },
-   "offset": 14
+   "offset": 24
   },
   "42973": {
    "categories": [
@@ -3547,7 +3544,7 @@
     "Category:Quality images of Vombatus ursinus",
     "Category:Vombatus ursinus in zoos"
    ],
-   "at": 1,
+   "at": 2,
    "cont": null,
    "offset": 0
   },
@@ -3632,7 +3629,7 @@
     "gcmcontinue": "file|4541535445524e20434f54544f4e5441494c202853594c56494c4147555320464c4f524944414e555329202d204755454c50482e4a5047|35969886",
     "continue": "gcmcontinue||"
    },
-   "offset": 21
+   "offset": 47
   },
   "43112": {
    "categories": [
@@ -3964,8 +3961,11 @@
     "Category:Videos of Varecia variegata"
    ],
    "at": 0,
-   "cont": null,
-   "offset": 49
+   "cont": {
+    "gcmcontinue": "file|424c41434b20414e4420574849544520525546464544204c454d5552202d2035313639353034313233322e4a5047|138423937",
+    "continue": "gcmcontinue||"
+   },
+   "offset": 0
   },
   "43617": {
    "categories": [
@@ -4278,7 +4278,7 @@
     "gcmcontinue": "file|4541535445524e204752455920535155495252454c2c20323032332d30342d3235202d20312e4a5047|139656996",
     "continue": "gcmcontinue||"
    },
-   "offset": 16
+   "offset": 30
   },
   "46020": {
    "categories": [
@@ -4697,7 +4697,7 @@
     "gcmcontinue": "file|45444954204f53505245592053574545545741544552205745544c414e4453205041524b20342e2031372e31392044534320303032332e4a5047|148982484",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 7
   },
   "118552": {
    "categories": [
@@ -4937,7 +4937,7 @@
     "gcmcontinue": "file|44454e44524f49434120434f524f4e41544120504a432e4a5047|11537942",
     "continue": "gcmcontinue||"
    },
-   "offset": 0
+   "offset": 8
   },
   "145308": {
    "categories": [
@@ -5119,7 +5119,7 @@
     "gcmcontinue": "file|4453432028323039303339373239292e4a504547|71672967",
     "continue": "gcmcontinue||"
    },
-   "offset": 15
+   "offset": 21
   },
   "204113": {
    "categories": [
@@ -5608,7 +5608,7 @@
     "gcmcontinue": "file|444f55424c45204352455354454420434f524d4f52414e5420574954482041204649534820283532363133353037373436292e4a5047|134578383",
     "continue": "gcmcontinue||"
    },
-   "offset": 27
+   "offset": 39
   },
   "1472419": {
    "categories": [
